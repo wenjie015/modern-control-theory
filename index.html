@@ -1,0 +1,3629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>现代控制理论 · 课程网站 | Modern Control Theory</title>
+<meta name="description" content="《现代控制理论》课程网站：课程定位、教学目标、16 次课教学安排与按章讲义、课件、极点配置互动演示、课程考核与配套资源。">
+<meta name="theme-color" content="#16294D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="现代控制理论 · 课程网站">
+<meta property="og:title" content="现代控制理论 · 课程网站 | 中北大学">
+<meta property="og:description" content="2 学分 / 32 学时 / 16 次课，六章状态空间主线，14 个可交互课堂演示，按章提供讲义与课件。">
+<meta property="og:image" content="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D0Fzb1eEFoRVsNxbFStcvQSynre">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --navy:#16294D;
+  --navy2:#24396B;
+  --blue:#3B6DE0;
+  --cyan:#7FA6FF;
+  --gold:#E2B45C;
+  --paper:#F6F7FC;
+  --card:#FFFFFF;
+  --line:#E1E7F5;
+  --ink:#001033;
+  --muted:#5A6A8C;
+  --serif:'Noto Serif SC','Songti SC','SimSun',serif;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+a{color:inherit}
+::selection{background:#CFDCFF}
+
+/* ---------- 通用布局 ---------- */
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 28px}
+.section{padding:112px 0;position:relative}
+.section.tight{padding:88px 0}
+.section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:104px 1fr;gap:36px;align-items:start;margin-bottom:56px}
+.sec-num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--blue);padding-top:14px}
+.sec-head h2{
+  font-family:var(--serif);font-weight:700;margin:0 0 16px;
+  font-size:clamp(28px,3.2vw,42px);line-height:1.28;letter-spacing:.02em;
+}
+.sec-head p{margin:0;max-width:760px;color:var(--muted);font-size:16px;line-height:2}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.26em;
+  color:var(--blue);text-transform:uppercase;margin-bottom:20px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor;display:block}
+
+/* ---------- 顶部导航 ---------- */
+.progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--gold));width:0;z-index:300}
+.nav{position:fixed;top:0;left:0;right:0;height:72px;z-index:200;display:flex;align-items:center;transition:background .35s,box-shadow .35s,height .35s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav.scrolled{height:64px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(22,41,77,.09)}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;transition:color .35s}
+.nav.scrolled .brand{color:var(--ink)}
+.brand-mark{
+  width:38px;height:38px;flex:none;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.42);
+  font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.04em;
+  transition:border-color .35s,background .35s;
+}
+.nav.scrolled .brand-mark{border-color:#C3D0EC;background:#EFF2FC}
+.brand-text b{display:block;font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.08em;line-height:1.3}
+.brand-text span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.28em;opacity:.62}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
+.nav-links a{
+  text-decoration:none;font-size:12.5px;letter-spacing:.1em;
+  color:rgba(255,255,255,.76);position:relative;padding:6px 0;transition:color .3s;
+}
+.nav.scrolled .nav-links a{color:var(--muted)}
+.nav-links a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;
+  background:var(--cyan);transition:right .3s;
+}
+.nav-links a:hover::after,.nav-links a.active::after{right:0}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav.scrolled .nav-links a:hover,.nav.scrolled .nav-links a.active{color:var(--ink)}
+.nav-cta{
+  text-decoration:none;font-size:12.5px;letter-spacing:.1em;padding:10px 20px;
+  border:1px solid rgba(255,255,255,.4);color:#fff;transition:.3s;white-space:nowrap;
+}
+.nav-cta:hover{background:#fff;color:var(--navy);border-color:#fff}
+.nav.scrolled .nav-cta{border-color:var(--navy);color:var(--navy)}
+.nav.scrolled .nav-cta:hover{background:var(--navy);color:#fff}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  background:var(--navy);overflow:hidden;padding:140px 0 96px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(102deg,rgba(22,41,77,.93) 0%,rgba(52,98,196,.72) 44%,rgba(38,74,158,.55) 100%),
+    url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D0Fzb1eEFoRVsNxbFStcvQSynre');
+  background-size:cover;background-position:center right;
+}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(96,138,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(96,138,255,.055) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 70% 50%,#000 10%,transparent 72%);
+  -webkit-mask-image:radial-gradient(circle at 70% 50%,#000 10%,transparent 72%);
+}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.6;pointer-events:none}
+.hero .wrap{position:relative;z-index:3}
+.hero-grid{display:grid;grid-template-columns:1.35fr .75fr;gap:64px;align-items:end}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:12px;color:var(--cyan);
+  font-family:var(--mono);font-size:11px;letter-spacing:.3em;margin-bottom:26px;
+}
+.hero-eyebrow span{width:6px;height:6px;background:var(--cyan);display:block;border-radius:50%;box-shadow:0 0 12px var(--cyan)}
+.hero h1{
+  font-family:var(--serif);font-weight:900;color:#fff;margin:0;
+  font-size:clamp(50px,7.4vw,96px);line-height:1.04;letter-spacing:.03em;
+}
+.hero h1 .thin{display:block;font-weight:500;font-size:.24em;letter-spacing:.3em;color:rgba(255,255,255,.55);margin-top:18px;text-transform:uppercase;font-family:var(--mono)}
+.hero-lede{
+  color:rgba(255,255,255,.82);font-size:17px;line-height:2;margin:34px 0 0;max-width:560px;
+}
+.hero-lede b{color:#fff;font-weight:500;border-bottom:1px solid rgba(127,166,255,.6);padding-bottom:2px}
+.hero-actions{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  padding:15px 30px;font-size:14px;letter-spacing:.08em;border:1px solid transparent;
+  transition:.3s;cursor:pointer;font-family:var(--sans);
+}
+.btn-solid{background:#fff;color:var(--navy);border-color:#fff}
+.btn-solid:hover{background:var(--cyan);border-color:var(--cyan);color:#05101E}
+.btn-ghost{color:#fff;border-color:rgba(255,255,255,.34)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.7)}
+.btn .arw{font-family:var(--mono);font-size:13px;transition:transform .3s}
+.btn:hover .arw{transform:translateX(4px)}
+.hero-card{
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);
+  backdrop-filter:blur(10px);padding:30px 28px;
+}
+.hero-card h3{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;color:rgba(255,255,255,.55);
+  margin:0 0 22px;font-weight:400;text-transform:uppercase;
+}
+.hero-card dl{margin:0;display:grid;gap:0}
+.hero-card .row{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.hero-card .row:last-child{border-bottom:0}
+.hero-card dt{color:rgba(255,255,255,.55);font-size:12.5px;letter-spacing:.06em}
+.hero-card dd{margin:0;color:#fff;font-family:var(--serif);font-size:17px;font-weight:600}
+.hero-card dd small{font-family:var(--sans);font-size:11px;font-weight:300;color:rgba(255,255,255,.5);margin-left:4px}
+.scroll-hint{
+  position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:3;
+  color:rgba(255,255,255,.42);font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.scroll-hint i{display:block;width:1px;height:38px;background:linear-gradient(rgba(255,255,255,.5),transparent);animation:drop 2.2s infinite}
+@keyframes drop{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+
+/* ---------- 数据条 ---------- */
+.stats{background:#3B6DE0;border-top:1px solid rgba(255,255,255,.14);padding:0}
+.stats .wrap{display:grid;grid-template-columns:repeat(6,1fr)}
+.stat{padding:40px 22px;border-right:1px solid rgba(255,255,255,.08);text-align:left}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--serif);font-size:42px;font-weight:600;color:#fff;line-height:1}
+.stat b em{font-style:normal;font-size:15px;color:var(--cyan);margin-left:4px;font-family:var(--sans);font-weight:400}
+.stat span{display:block;margin-top:10px;font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.66)}
+
+/* ---------- 课程概览 ---------- */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:start}
+.about-lead{font-family:var(--serif);font-size:clamp(21px,2.1vw,26px);line-height:1.85;margin:0 0 26px;color:var(--ink);font-weight:600}
+.about-lead em{font-style:normal;color:var(--blue);border-bottom:2px solid rgba(59,109,224,.22)}
+.about-body p{color:var(--muted);line-height:2.05;margin:0 0 18px}
+.imath{font-family:var(--serif);font-style:italic;color:#17356E;white-space:nowrap}
+.frac-eq{display:inline-flex;align-items:center;white-space:nowrap;font-family:var(--serif);color:#fff;font-size:1.02em}
+.frac{display:inline-flex;flex-direction:column;text-align:center;font-size:.86em;line-height:1.22;margin:0 .2em;vertical-align:middle}
+.frac .num{padding:0 .35em;border-bottom:1px solid rgba(255,255,255,.45)}
+.frac .den{padding:0 .35em;padding-top:2px}
+.path{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.path li{padding:0 0 34px 32px;position:relative}
+.path li:last-child{padding-bottom:0}
+.path li::before{
+  content:"";position:absolute;left:-4.5px;top:7px;width:8px;height:8px;
+  background:#fff;border:1px solid var(--blue);border-radius:50%;
+}
+.path li:first-child::before{background:var(--blue)}
+.path b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--blue);margin-bottom:8px}
+.path h4{margin:0 0 8px;font-size:17px;font-weight:600;letter-spacing:.02em}
+.path p{margin:0;color:var(--muted);font-size:14px;line-height:1.9}
+
+/* ---------- 教学目标 ---------- */
+.obj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.obj-card{
+  background:#fff;border:1px solid var(--line);padding:36px 30px 32px;position:relative;
+  transition:transform .35s,box-shadow .35s,border-color .35s;
+}
+.obj-card:hover{transform:translateY(-5px);box-shadow:0 22px 46px rgba(22,41,77,.09);border-color:#C7D5F7}
+.obj-card .k{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--cyan);
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;
+}
+.obj-card .k i{font-style:normal;font-family:var(--serif);font-size:26px;color:#E6ECFA;letter-spacing:0}
+.obj-card h3{font-family:var(--serif);font-size:20px;margin:0 0 14px;font-weight:700;letter-spacing:.04em}
+.obj-card p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.95}
+.obj-card ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line);padding-top:16px}
+.obj-card li{font-size:13px;color:#2F3F60;padding-left:16px;position:relative;line-height:1.95}
+.obj-card li::before{content:"";position:absolute;left:0;top:.78em;width:5px;height:5px;background:#BACBF4}
+.obj-grid-4{grid-template-columns:repeat(2,1fr)}
+.lab-dl{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lab-dl button{
+  font-family:var(--sans);font-size:12px;letter-spacing:.02em;color:#3B6DE0;
+  border:1px solid #D6DDF2;background:#F5F7FE;padding:6px 13px;cursor:pointer;transition:.22s;
+}
+.lab-dl button:hover{background:#3B6DE0;border-color:#3B6DE0;color:#fff}
+.lab-dl em{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#97A8CE}
+.obj-note{margin:26px 0 0;font-size:13px;color:var(--muted);line-height:1.95;padding-left:16px;border-left:2px solid var(--cyan)}
+.obj-note b{color:var(--ink);font-weight:500}
+
+/* ---------- 课程思政 ---------- */
+.ideal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.ideal{background:#fff;padding:30px 24px;transition:background .3s}
+.ideal:hover{background:#F6F8FF}
+.ideal .no{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:#A6B6DA;margin-bottom:16px}
+.ideal h4{font-family:var(--serif);font-size:16.5px;margin:0 0 10px;line-height:1.55;letter-spacing:.02em}
+.ideal p{margin:0;font-size:12.6px;color:var(--muted);line-height:1.92}
+
+/* ---------- 学时分配 ---------- */
+.hours{border-top:1px solid var(--line);margin-bottom:26px}
+.hrow{display:grid;grid-template-columns:210px 1fr 74px;gap:18px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.hrow .ch{font-size:13.5px;color:#2F3F60;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow .ch b{font-family:var(--mono);font-size:10px;color:#97A8CE;margin-right:8px;letter-spacing:.08em;font-weight:400}
+.hbar{height:8px;background:#E9EEFB;position:relative}
+.hbar i{position:absolute;left:0;top:0;bottom:0;display:block;background:linear-gradient(90deg,#3B6DE0,#7FA6FF)}
+.hrow .hh{font-family:var(--mono);font-size:11px;color:#68799E;text-align:right;letter-spacing:.06em}
+
+/* ---------- 标记 ---------- */
+.badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;padding:2px 8px;border:1px solid;margin-right:6px;display:inline-block;vertical-align:2px}
+.badge.quiz{color:#9A6A10;border-color:#E6D2A8;background:#FDF8EC}
+.badge.hw{color:#14509E;border-color:#C7D6FA;background:#EEF3FF}
+.badge.final{color:#7C5E12;border-color:#E8CE8A;background:#FBF7E9}
+
+/* ---------- 教师 ---------- */
+.teacher{background:#fff;border:1px solid var(--line);padding:46px 50px}
+.teacher-top{display:grid;grid-template-columns:136px 1fr;gap:34px;align-items:center;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.teacher-top .portrait{
+  width:136px;height:136px;border-radius:50%;object-fit:cover;object-position:center 16%;
+  border:1px solid #DDE4F4;background:#EFF2FC;box-shadow:0 14px 34px rgba(59,109,224,.16);
+}
+.teacher-top .role{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--blue);margin-bottom:12px;line-height:1.9}
+.teacher-top h3{font-family:var(--serif);font-size:31px;margin:0 0 8px;font-weight:700;letter-spacing:.03em}
+.teacher-top .sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+.t-links{display:flex;flex-wrap:wrap;gap:8px}
+.t-links a{
+  display:inline-block;text-decoration:none;font-size:12px;letter-spacing:.02em;color:#3B6DE0;
+  border:1px solid #D6DDF2;background:#F5F7FE;padding:5px 12px;transition:.22s;
+}
+.t-links a:hover{background:#3B6DE0;border-color:#3B6DE0;color:#fff}
+.teacher .bio{margin:28px 0 0;color:#2F3F60;font-size:14.5px;line-height:2.1}
+.teacher .bio p{margin:0 0 12px}
+.teacher .bio p:last-child{margin:0}
+.teacher .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.teacher .facts div{text-align:center;padding:20px 8px;border-right:1px solid var(--line)}
+.teacher .facts div:last-child{border-right:0}
+.teacher .facts b{display:block;font-family:var(--serif);font-size:27px;font-weight:700;color:#3B6DE0;line-height:1.1}
+.teacher .facts span{display:block;margin-top:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#8192B8}
+.teacher-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px}
+.teacher-cols h5{margin:0 0 8px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:#8192B8;font-weight:400}
+.teacher-cols p{margin:0;font-size:13.5px;color:#2F3F60;line-height:1.95}
+.teacher-cols a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(59,109,224,.3)}
+
+/* ---------- 教学计划 ---------- */
+.plan-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{
+  padding:11px 20px;border:1px solid var(--line);background:#fff;color:var(--muted);
+  font-size:13px;letter-spacing:.04em;cursor:pointer;transition:.25s;font-family:var(--sans);
+}
+.tab:hover{border-color:#B7C8F2;color:var(--ink)}
+.tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.plan-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:#91A2C8}
+.lec-list{border-top:1px solid var(--line);background:#fff}
+.lec-row{
+  display:grid;grid-template-columns:62px 1fr 56px auto;gap:22px;align-items:center;
+  padding:22px 22px;border-bottom:1px solid var(--line);transition:background .25s,padding-left .25s;
+}
+.lec-row:hover{background:#EEF2FE;padding-left:30px}
+.lec-no{font-family:var(--serif);font-size:24px;color:#B4C4E8;font-weight:600;line-height:1;transition:color .25s}
+.lec-row:hover .lec-no{color:var(--blue)}
+.lec-main h4{margin:0 0 5px;font-size:16.5px;font-weight:500;letter-spacing:.01em}
+.lec-main .en{font-size:11px;letter-spacing:.04em;color:#7B8FB2;margin-bottom:7px}
+.lec-tags{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.tag{
+  font-size:10.5px;letter-spacing:.04em;color:#3F5680;background:#EDF1FD;
+  padding:3px 9px;border:1px solid #DFE6F8;
+}
+.lec-hours{font-family:var(--mono);font-size:11px;color:#8192B8;letter-spacing:.1em;white-space:nowrap}
+.lec-actions{display:flex;gap:8px;justify-self:end;align-items:center}
+.lec-actions button{
+  background:none;border:1px solid var(--line);color:var(--muted);white-space:nowrap;
+  font-size:11.5px;padding:8px 13px;cursor:pointer;letter-spacing:.05em;transition:.25s;font-family:var(--sans);
+}
+.lec-actions button:hover{border-color:var(--blue);color:var(--blue);background:#fff}
+.lec-actions button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.lec-actions button.primary:hover{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.cw{display:grid;gap:16px;margin-top:38px;border-top:1px solid var(--line);padding-top:28px}
+.cw-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap}
+.cw-head h4{margin:0;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--ink);letter-spacing:.01em}
+.cw-head h4 small{font-family:var(--sans);font-size:12.5px;font-weight:400;color:var(--muted);margin-left:10px;letter-spacing:0}
+.cw-head p{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#91A2C8}
+.cw-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.cw-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;align-items:flex-start;min-height:118px;padding:15px 15px 13px;background:#fff;border:1px solid var(--line);text-align:left;font-family:inherit;transition:border-color .18s,box-shadow .18s,transform .18s}
+.cw-btns{display:flex;gap:6px;width:100%}
+.cw-btns button{
+  flex:1;font-family:var(--sans);font-size:11.5px;letter-spacing:.02em;color:#3B6DE0;
+  border:1px solid #D6DDF2;background:#F5F7FE;padding:5px 6px;cursor:pointer;transition:.18s;white-space:nowrap;
+}
+.cw-btns button:hover{background:#3B6DE0;border-color:#3B6DE0;color:#fff}
+.cw-card b{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--blue);font-weight:500}
+.cw-card span{font-size:13px;color:var(--ink);font-weight:500;line-height:1.45}
+.cw-card em{font-family:var(--mono);font-size:10px;color:#93A2BE;font-style:normal;display:flex;align-items:center;gap:6px}
+.cw-card em::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.6}
+.cw-card:hover{border-color:var(--blue);box-shadow:0 10px 22px rgba(59,109,224,.13);transform:translateY(-2px)}
+.cw-card:hover em{color:var(--blue)}
+.module-label{
+  display:flex;align-items:center;gap:14px;padding:16px 22px;background:#F8F9FF;
+  border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:#68799E;
+}
+
+/* ---------- 互动演示 ---------- */
+.demo{background:radial-gradient(1200px 560px at 16% -10%,#2E5AD0 0%,#1B3364 30%,#132345 78%);color:#fff;overflow:hidden;position:relative}
+.demo::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(96,138,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(96,138,255,.05) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(circle at 60% 40%,#000,transparent 80%);
+  -webkit-mask-image:radial-gradient(circle at 60% 40%,#000,transparent 80%);
+}
+.demo .wrap{position:relative;z-index:2}
+.demo .sec-head h2{color:#fff}
+.demo .sec-head p{color:rgba(255,255,255,.62)}
+.demo .sec-num{color:var(--cyan)}
+.demo .eyebrow{color:var(--cyan)}
+.demo-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:26px}
+.panel{
+  background:rgba(8,16,34,.46);border:1px solid rgba(255,255,255,.13);padding:22px 22px 18px;
+}
+.panel h4{
+  margin:0 0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+  color:rgba(255,255,255,.5);font-weight:400;display:flex;justify-content:space-between;
+}
+.panel h4 em{font-style:normal;color:var(--cyan);letter-spacing:.1em}
+.panel canvas{display:block;width:100%;height:270px}
+.ctrl{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px 40px}
+.field label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.6);margin-bottom:10px}
+.field label b{color:var(--cyan);font-weight:400}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:2px;background:rgba(255,255,255,.22);outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--cyan);
+  border:2px solid #16294D;box-shadow:0 0 0 1px var(--cyan);cursor:pointer;
+}
+input[type=range]::-moz-range-thumb{
+  width:12px;height:12px;border-radius:50%;background:var(--cyan);border:2px solid #16294D;cursor:pointer;
+}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:26px;background:rgba(255,255,255,.1)}
+.metric{background:rgba(8,16,34,.46);padding:18px 16px}
+.metric span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:rgba(255,255,255,.42);margin-bottom:7px}
+.metric b{font-family:var(--serif);font-size:23px;font-weight:600;color:#fff}
+.metric b i{font-style:normal;font-size:11px;color:rgba(255,255,255,.45);margin-left:3px;font-family:var(--sans)}
+.demo-foot{margin-top:22px;font-size:12.5px;color:rgba(255,255,255,.42);line-height:1.9}
+.demo-foot b{color:rgba(255,255,255,.7);font-weight:400}
+
+/* ---------- 演示：章节切换 ---------- */
+.dtabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 24px}
+.dtab{
+  appearance:none;-webkit-appearance:none;background:transparent;
+  border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.52);
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.02em;
+  padding:10px 15px;cursor:pointer;transition:.22s;
+  display:inline-flex;align-items:center;gap:9px;
+}
+.dtab b{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:rgba(255,255,255,.28);font-weight:400}
+.dtab:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.dtab.on{background:#3B6DE0;border-color:#3B6DE0;color:#fff;box-shadow:0 10px 26px rgba(59,109,224,.42)}
+.dtab.on b{color:rgba(255,255,255,.55)}
+.dtab .dcnt{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4.5px;border-radius:999px;font-family:var(--mono);font-size:10px;font-style:normal;font-weight:600;letter-spacing:0;margin-left:9px;vertical-align:1px;background:rgba(226,180,92,.92);color:#16294D;transition:background .2s,color .2s}
+.dtab.on .dcnt{background:rgba(255,255,255,.92);color:#3B6DE0}
+.dpanel{display:none}
+.dpanel.on{display:block}
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:15px;margin-bottom:18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.dhead h3{font-family:var(--serif);font-size:21px;margin:0;font-weight:700;letter-spacing:.02em;line-height:1.55}
+.dhead h3 i{font-style:normal;display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--cyan);margin-bottom:8px}
+.dhead em{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:rgba(255,255,255,.3);white-space:nowrap;padding-bottom:4px}
+.dtext{font-size:12.5px;line-height:2;color:rgba(255,255,255,.55);margin:0 0 22px;max-width:1020px}
+.dtext b{color:rgba(255,255,255,.84);font-weight:400}
+.dside{padding-top:2px}
+.dside .dmat{font-family:var(--mono);font-size:12px;line-height:1.95;letter-spacing:.02em;color:#BFD0FF;white-space:pre;margin:0 0 10px}
+.dside .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:rgba(255,255,255,.5)}
+.dside .row b{font-family:var(--mono);font-size:12.5px;font-weight:400;color:#fff;letter-spacing:.02em}
+.dside .verdict{margin-top:13px;padding:11px 13px;border-left:2px solid var(--cyan);background:rgba(127,166,255,.13);font-size:12px;line-height:1.85;color:rgba(255,255,255,.8)}
+.dside .verdict.ok{border-color:#3DDC97;background:rgba(61,220,151,.1)}
+.dside .verdict.bad{border-color:#E2B45C;background:rgba(226,180,92,.13)}
+
+.dcase-head{display:flex;align-items:baseline;gap:14px;margin:34px 0 15px;padding-top:26px;border-top:1px solid rgba(255,255,255,.1)}
+.dcase-head.first{border-top:0;padding-top:0;margin-top:8px}
+.dcase-head b{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--cyan);font-weight:400;white-space:nowrap}
+.dcase-head span{font-family:var(--serif);font-size:15.5px;color:rgba(255,255,255,.9);letter-spacing:.01em;line-height:1.6}
+.dcase-head em{font-style:normal;margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:rgba(255,255,255,.28);white-space:nowrap}
+.ctrl.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){ .ctrl.three{grid-template-columns:1fr 1fr} }
+
+
+
+
+/* ---------- 考核 ---------- */
+.assess{display:grid;grid-template-columns:400px 1fr;gap:60px;align-items:center}
+.donut-wrap{position:relative;width:300px;height:300px;margin:0 auto}
+.donut{
+  position:relative;width:100%;height:100%;border-radius:50%;
+  background:conic-gradient(#3B6DE0 0 27%,#7FA6FF 27% 60%,#E2B45C 60% 100%);
+}
+.donut::after{content:"";position:absolute;inset:62px;border-radius:50%;background:#fff}
+.donut-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:2}
+.donut-center b{display:block;font-family:var(--serif);font-size:44px;line-height:1;color:var(--ink)}
+.donut-center span{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:#8192B8}
+.legend{list-style:none;margin:0;padding:0}
+.legend li{display:grid;grid-template-columns:10px 1fr auto;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.legend i{width:10px;height:10px;display:block}
+.legend .name{font-size:14.5px}
+.legend .name small{display:block;color:#8899BE;font-size:11.5px;letter-spacing:.02em;margin-top:2px}
+.legend b{font-family:var(--serif);font-size:20px;font-weight:600}
+.assess-note{margin-top:22px;font-size:13px;color:var(--muted);line-height:1.95;border-left:2px solid var(--gold);padding-left:16px}
+table.rules{width:100%;border-collapse:collapse;margin-top:40px;background:#fff;font-size:13.5px}
+table.rules th{
+  background:var(--navy);color:#fff;text-align:left;padding:15px 18px;
+  font-weight:400;font-size:12px;letter-spacing:.12em;
+}
+table.rules td{padding:15px 18px;border-bottom:1px solid var(--line);color:#2F3F60;vertical-align:top;line-height:1.85}
+table.rules tr:nth-child(even) td{background:#FAFBFF}
+table.rules td:first-child{font-weight:500;color:var(--ink)}
+
+/* ---------- 资源 ---------- */
+.res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.res-card{background:#fff;border:1px solid var(--line);padding:30px 28px;transition:.3s}
+.res-card:hover{border-color:#C2D0F5;box-shadow:0 16px 34px rgba(22,41,77,.07)}
+.res-card .label{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--cyan);margin-bottom:12px}
+.res-card h4{font-family:var(--serif);margin:0 0 10px;font-size:18px;font-weight:700;letter-spacing:.02em}
+.res-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.95}
+.res-card .meta{margin-top:14px;font-size:12px;color:#8899BE;font-family:var(--mono);letter-spacing:.04em}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px;align-items:start}
+figure.shot{margin:0;background:#fff;border:1px solid var(--line);overflow:hidden}
+figure.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s}
+figure.shot:hover img{transform:scale(1.03)}
+figure.shot figcaption{
+  padding:14px 18px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:12px;
+}
+figure.shot figcaption span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#97A8CE;white-space:nowrap}
+
+/* ---------- FAQ ---------- */
+.faq{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{
+  width:100%;background:none;border:0;padding:26px 4px;display:flex;gap:24px;
+  align-items:baseline;cursor:pointer;text-align:left;font-family:var(--sans);
+  font-size:16.5px;color:var(--ink);transition:color .25s;
+}
+.faq-q:hover{color:var(--blue)}
+.faq-q .idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#A6B6DA;flex:none}
+.faq-q .sign{margin-left:auto;flex:none;width:14px;height:14px;position:relative}
+.faq-q .sign::before,.faq-q .sign::after{
+  content:"";position:absolute;background:var(--muted);transition:.3s;
+}
+.faq-q .sign::before{left:0;right:0;top:6.5px;height:1px}
+.faq-q .sign::after{top:0;bottom:0;left:6.5px;width:1px}
+.faq-item.open .sign::after{transform:scaleY(0)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;padding-left:48px}
+.faq-a p{margin:0 0 26px;color:var(--muted);font-size:14.5px;line-height:2;max-width:820px}
+
+/* ---------- 页脚 ---------- */
+footer{background:#1A2E57;color:rgba(255,255,255,.6);padding:72px 0 34px}
+.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer h5{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:rgba(255,255,255,.4);margin:0 0 18px;font-weight:400}
+footer .f-name{font-family:var(--serif);font-size:26px;color:#fff;letter-spacing:.06em;margin:0 0 12px;font-weight:700}
+footer p{margin:0;font-size:13px;line-height:1.95}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:10px;font-size:13px}
+footer a{text-decoration:none;color:rgba(255,255,255,.6);transition:color .25s}
+footer a:hover{color:var(--cyan)}
+.f-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.34)}
+
+/* ---------- 弹层 ---------- */
+.modal{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:26px}
+.modal.show{display:flex}
+.modal-bg{position:absolute;inset:0;background:rgba(0,12,40,.66);backdrop-filter:blur(6px)}
+.modal-card{
+  position:relative;background:#fff;width:100%;max-width:720px;max-height:86vh;overflow:auto;
+  padding:44px 46px 38px;animation:pop .32s cubic-bezier(.2,.8,.3,1);
+}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.modal-close{
+  position:absolute;right:18px;top:14px;background:none;border:0;font-size:22px;line-height:1;
+  color:#90A1C6;cursor:pointer;padding:8px;font-family:var(--sans);
+}
+.modal-close:hover{color:var(--ink)}
+.m-no{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--blue)}
+.modal-card h3{font-family:var(--serif);font-size:27px;margin:12px 0 6px;line-height:1.4;letter-spacing:.02em}
+.m-en{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#91A2C8;text-transform:uppercase}
+.m-outline{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
+.m-outline li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #EDF1FB;font-size:14px;color:#2F3F60;line-height:1.8}
+.m-outline li i{font-family:var(--mono);font-size:10.5px;color:#A6B6DA;font-style:normal;padding-top:3px}
+.m-foot{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.m-foot button{
+  padding:12px 22px;font-size:13px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--muted);
+  font-family:var(--sans);letter-spacing:.05em;transition:.25s;
+}
+.m-foot button:hover{border-color:var(--blue);color:var(--blue)}
+.m-foot button.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.m-foot button.primary:hover{background:var(--blue);border-color:var(--blue)}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:38px;transform:translate(-50%,20px);
+  background:var(--navy);color:#fff;padding:14px 24px;font-size:13px;letter-spacing:.03em;
+  z-index:500;opacity:0;pointer-events:none;transition:.35s;max-width:calc(100% - 40px);
+  border-left:2px solid var(--gold);line-height:1.7;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 滚动进入 ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .scroll-hint i{animation:none}
+  .modal-card{animation:none}
+}
+/* ---------- 课程公告条 ---------- */
+.notice{position:absolute;left:0;right:0;top:84px;z-index:6;display:flex;justify-content:center;padding:0 18px;pointer-events:none}
+.notice-in{
+  pointer-events:auto;display:flex;align-items:center;gap:11px;
+  padding:8px 12px 8px 14px;border:1px solid rgba(226,180,92,.36);
+  background:rgba(226,180,92,.09);backdrop-filter:blur(6px);
+  font-size:12px;letter-spacing:.05em;color:rgba(255,255,255,.84);
+  max-width:min(100%,760px);animation:noticeIn .8s .5s both;
+}
+@keyframes noticeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.notice-in>i{width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none;box-shadow:0 0 0 4px rgba(226,180,92,.16)}
+.notice-in b{color:var(--gold);font-weight:600;letter-spacing:.08em;flex:none}
+.notice-in span{line-height:1.55}
+.notice-in span .m{display:none}
+.notice-x{
+  margin-left:6px;flex:none;width:22px;height:22px;display:grid;place-items:center;
+  border:0;background:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:15px;line-height:1;padding:0;
+}
+.notice-x:hover{color:#fff}
+
+/* ---------- 移动端汉堡导航 ---------- */
+.nav-toggle{
+  display:none;width:40px;height:40px;flex:none;padding:0;cursor:pointer;
+  border:1px solid rgba(255,255,255,.4);background:none;
+  align-items:center;justify-content:center;flex-direction:column;gap:5px;
+  transition:border-color .3s,background .3s;
+}
+.nav-toggle i{display:block;width:16px;height:1.5px;background:#fff;transition:transform .32s,opacity .22s,background .3s}
+.nav.scrolled .nav-toggle{border-color:#C3D0EC}
+.nav.scrolled .nav-toggle i{background:var(--ink)}
+.nav-toggle.open i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav-toggle.open i:nth-child(2){opacity:0}
+.nav-toggle.open i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.nav-drawer{
+  position:fixed;top:0;left:0;right:0;z-index:190;background:#fff;
+  padding:86px 0 26px;box-shadow:0 30px 60px rgba(16,32,64,.2);
+  transform:translateY(-103%);visibility:hidden;
+  transition:transform .4s cubic-bezier(.22,.61,.36,1),visibility .4s;
+}
+.nav-drawer.open{transform:none;visibility:visible}
+.nav-drawer ul{list-style:none;margin:0;padding:0 22px;display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.nav-drawer a{
+  display:flex;align-items:baseline;gap:9px;padding:13px 6px;text-decoration:none;
+  color:var(--ink);font-size:14px;letter-spacing:.04em;border-bottom:1px solid var(--line);
+}
+.nav-drawer a em{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--blue);letter-spacing:.1em}
+.nav-drawer a:active{background:#F2F5FE}
+
+/* ---------- 无脚本提示 ---------- */
+.noscript{margin:0 0 30px;padding:16px 20px;border-left:3px solid var(--gold);background:#FFF9EC;color:#7A5A18;font-size:13.5px;line-height:1.75}
+
+@media print{
+  .nav,.progress,.scroll-hint,#heroCanvas,.toast,.modal,.notice,.nav-drawer{display:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:1000px){
+  .cw-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:1080px){
+  .assess{grid-template-columns:1fr;gap:44px}
+  .donut-wrap{width:260px;height:260px}
+}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .nav-toggle{display:inline-flex}
+  .notice{top:78px}
+  .hero-grid{grid-template-columns:1fr;gap:44px;align-items:start}
+  .hero{padding-top:120px;min-height:auto}
+  .scroll-hint{display:none}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .stat{border-bottom:1px solid rgba(255,255,255,.08)}
+  .stat:nth-last-child(-n+2){border-bottom:0}
+  .about-grid{grid-template-columns:1fr;gap:44px}
+  .about-lead{font-size:19px;line-height:1.9}
+  .obj-grid{grid-template-columns:1fr}
+  .ideal-grid{grid-template-columns:repeat(2,1fr)}
+  .hrow{display:grid;grid-template-columns:1fr auto;grid-template-areas:"ch hh" "bar bar";gap:8px 10px;align-items:center}
+  .hrow .ch{grid-area:ch;white-space:normal;overflow:visible;text-overflow:clip;font-size:12.5px;line-height:1.55}
+  .hrow .hbar{grid-area:bar}
+  .hrow .hh{grid-area:hh}
+  .teacher-cols{grid-template-columns:1fr;gap:20px}
+  .teacher{padding:34px 26px}
+  .teacher-top{grid-template-columns:1fr;gap:22px;text-align:left}
+  .teacher .facts div{padding:16px 4px}
+  .demo-grid{grid-template-columns:1fr}
+  .ctrl{grid-template-columns:1fr}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .res-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr;gap:12px}
+  .sec-num{padding-top:0}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .tab{flex:none}
+  .lec-row{grid-template-columns:40px 1fr auto;gap:8px 14px;padding:18px 16px}
+  .lec-no{grid-row:1/span 2;align-self:start;padding-top:2px;font-size:19px}
+  .lec-main{grid-column:2;grid-row:1}
+  .lec-hours{grid-column:3;grid-row:1;justify-self:end;align-self:start;padding-top:4px}
+  .lec-actions{grid-column:2/span 2;grid-row:2;justify-self:start;margin-top:8px}
+  .f-top{grid-template-columns:1fr;gap:34px}
+  .modal-card{padding:34px 24px}
+}
+@media(max-width:560px){
+  .notice{top:72px}
+  .notice-in{font-size:11px;gap:8px;padding:7px 9px 7px 11px}
+  .notice-in span .d{display:none}
+  .notice-in span .m{display:inline}
+  .stat{padding:26px 16px}
+  .stat b{font-size:33px}
+  .stat b em{font-size:13px}
+  .cw-grid{grid-template-columns:repeat(2,1fr)}
+  .cw-btns{flex-wrap:wrap}
+  .cw-btns button{white-space:normal;line-height:1.3;padding:6px 4px}
+  .cw-card{min-height:0}
+  .wrap{padding:0 18px}
+  .section{padding:76px 0}
+  .stat b{font-size:34px}
+  .hero h1{font-size:44px}
+  .metrics{grid-template-columns:1fr 1fr}
+  .ideal-grid{grid-template-columns:1fr}
+  .hrow .ch{font-size:12px}
+  .tabs{gap:6px}
+  .tab{font-size:12px;padding:8px 12px}
+  .brand-text span{display:none}
+  .brand-text b{font-size:15px}
+  .brand-mark{width:34px;height:34px;font-size:13px}
+  .nav-cta{padding:8px 14px;font-size:11.5px}
+  .teacher-top .portrait{width:104px;height:104px}
+  .teacher-top h3{font-size:26px}
+  .teacher .facts{grid-template-columns:1fr 1fr}
+  .teacher .facts div:nth-child(2n){border-right:0}
+  .teacher .facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .teacher .facts div b{font-size:26px}
+}
+
+@media(max-width:640px){
+  table.rules{border:0;background:transparent;margin-top:28px}
+  table.rules thead{display:none}
+  table.rules tbody,table.rules tr,table.rules td{display:block;width:auto}
+  table.rules tr{background:#fff;border:1px solid var(--line);margin-bottom:14px;padding:4px 0 10px}
+  table.rules tr:nth-child(even) td{background:transparent}
+  table.rules td{padding:7px 16px;border-bottom:0;font-size:13px;line-height:1.75}
+  table.rules td:first-child{font-size:15px;font-weight:600;color:var(--ink);padding:12px 16px 8px;border-bottom:1px solid #EBEFFA;margin-bottom:6px}
+  table.rules td[data-label]{display:flex;align-items:baseline;gap:12px;padding:6px 16px}
+  table.rules td[data-label]::before{
+    content:attr(data-label);flex:0 0 74px;font-family:var(--mono);font-size:10px;
+    letter-spacing:.1em;color:#90A1C6;line-height:1.9;
+  }
+  table.rules td[data-label]>*{flex:0 0 auto}
+  .dhead{display:block}
+  .dhead em{display:block;margin-top:10px;padding-bottom:0}
+  .dhead h3{font-size:19px}
+}
+</style>
+</head>
+<body id="top">
+
+<div class="progress" id="progress"></div>
+
+<!-- ===== 导航 ===== -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="brand-mark">MCT</span>
+      <span class="brand-text">
+        <b>现代控制理论</b>
+        <span>MODERN CONTROL THEORY</span>
+      </span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#teacher">主讲教师</a></li>
+      <li><a href="#about">课程概览</a></li>
+      <li><a href="#objectives">教学目标</a></li>
+      <li><a href="#plan">教学计划</a></li>
+      <li><a href="#lab">配套实验</a></li>
+      <li><a href="#assessment">课程考核</a></li>
+    </ul>
+    <a class="nav-cta" href="#plan">查看教学计划</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="打开章节导航" aria-expanded="false" aria-controls="navDrawer">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+  <nav class="nav-drawer" id="navDrawer" aria-label="章节导航">
+    <ul>
+      <li><a href="#teacher"><em>01</em>主讲教师</a></li>
+      <li><a href="#about"><em>02</em>课程概览</a></li>
+      <li><a href="#objectives"><em>03</em>教学目标</a></li>
+      <li><a href="#plan"><em>05</em>教学计划与资料</a></li>
+      <li><a href="#lab"><em>06</em>配套实验课</a></li>
+      <li><a href="#demo"><em>07</em>课堂演示</a></li>
+      <li><a href="#assessment"><em>08</em>课程考核</a></li>
+      <li><a href="#resources"><em>09</em>学习资源</a></li>
+      <li><a href="#faq"><em>10</em>常见问题</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <canvas id="heroCanvas"></canvas>
+  <div class="notice" id="notice">
+    <div class="notice-in">
+      <i></i>
+      <b>课件上线</b>
+      <span>
+        <span class="d">六章课件、六章讲义与四份实验指导书已全部上线，可直接下载</span>
+        <span class="m">全部课件、讲义与指导书已上线</span>
+      </span>
+      <button class="notice-x" type="button" aria-label="关闭公告">×</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow"><span></span>学科基础教育课程 · 必修课</div>
+        <h1>
+          现代控制理论
+          <span class="thin">Modern Control Theory</span>
+        </h1>
+        <p class="hero-lede">
+          从传递函数的“外部描述”出发，走进系统的<b>内部状态</b>。以状态空间为主线，
+          把建模、求解、稳定性、能控能观、结构分解与反馈设计串成一条完整的推理链——
+          让你不只会算，更知道每个矩阵背后系统究竟在做什么。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#plan">浏览 16 次课安排 <span class="arw">→</span></a>
+          <a class="btn btn-ghost" href="#demo">六章互动演示 <span class="arw">↓</span></a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h3>Course Facts</h3>
+        <dl>
+          <div class="row"><dt>课程性质</dt><dd>必修 · 学科基础</dd></div>
+          <div class="row"><dt>适用专业</dt><dd>自动化</dd></div>
+          <div class="row"><dt>学分 / 学时</dt><dd>2<small>学分</small> / 32<small>学时</small></dd></div>
+          <div class="row"><dt>授课安排</dt><dd>16<small>次课</small> · 8<small>周</small></dd></div>
+          <div class="row"><dt>配套实验课</dt><dd>0.5<small>学分</small> / 16<small>学时</small></dd></div>
+          <div class="row"><dt>先修课程</dt><dd style="font-size:12.5px;line-height:1.5;text-align:right">线性代数 · 自动控制原理 · 复变函数与积分变换</dd></div>
+          <div class="row"><dt>开课学期</dt><dd>第 6 学期</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL<i></i></div>
+</section>
+
+<!-- ===== 数据条 ===== -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stat"><b data-count="16">16<em>次课</em></b><span>8 周完整授课</span></div>
+    <div class="stat"><b data-count="32">32<em>学时</em></b><span>全部理论学时</span></div>
+    <div class="stat"><b data-count="6">6<em>章</em></b><span>状态空间主线</span></div>
+    <div class="stat"><b data-count="16">16<em>学时</em></b><span>配套实验课</span></div>
+    <div class="stat"><b data-count="4">4<em>次</em></b><span>随堂测验</span></div>
+    <div class="stat"><b data-count="5">5<em>次</em></b><span>课后作业</span></div>
+  </div>
+</section>
+
+<!-- ===== 01 主讲教师 ===== -->
+<section class="section" id="teacher">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">01 / INSTRUCTOR</div>
+      <div>
+        <div class="eyebrow">主讲教师</div>
+        <h2>课程负责人</h2>
+        <p>中北大学电气与控制工程学院副教授、硕士生导师，本课程教学大纲制定人。科研做量子系统控制与电池健康管理，课堂讲状态空间方法。</p>
+      </div>
+    </div>
+
+    <div class="teacher reveal">
+      <div class="teacher-top">
+        <img class="portrait" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MrnobvMV2ojQWsxaquTcnO3ende" alt="温杰 中北大学电气与控制工程学院副教授">
+        <div class="t-id">
+          <div class="role">ASSOCIATE PROFESSOR · SCHOOL OF ELECTRICAL AND CONTROL ENGINEERING, NORTH UNIVERSITY OF CHINA</div>
+          <h3>温杰 · 副教授</h3>
+          <p class="sub">中北大学 电气与控制工程学院 · 硕士生导师 ｜ 课程代码 Y2315000205 ｜ 本课程教学大纲制定人</p>
+          <div class="t-links">
+            <a href="mailto:wenjie@nuc.edu.cn">wenjie@nuc.edu.cn</a>
+            <a href="https://wenjie015.github.io/" target="_blank" rel="noopener" title="个人网站">wenjie015.github.io</a>
+            <a href="https://wenjie015.github.io/cv/" target="_blank" rel="noopener">CV</a>
+            <a href="https://orcid.org/0000-0003-0302-4123" target="_blank" rel="noopener">ORCID</a>
+            <a href="tel:18534757170">18534757170</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bio">
+        <p>2010 年本科毕业于中国科学技术大学自动化专业，2015 年博士毕业于中国科学技术大学控制科学与工程专业，同年入职中北大学，2024 年 12 月起任副教授、硕士生导师。长期从事量子系统控制与锂离子电池故障预测与健康管理研究，关注量子逻辑门制备、量子态镇定控制，以及电池健康状态与剩余使用寿命预测，成果发表于 Automatica、Energy、Science China Information Sciences、IEEE TIM 等期刊。</p>
+        <p>主讲《现代控制理论》《自动控制原理》等课程。主张把状态空间方法讲成一条能自己走通的推理链：先讲清“为什么需要这个工具”，再讲“这个工具怎么用”，最后回到“结论在工程上意味着什么”。</p>
+      </div>
+
+      <div class="facts">
+        <div><b>78</b><span>发表论文</span></div>
+        <div><b>33</b><span>一作 / 通讯</span></div>
+        <div><b>1</b><span>学术专著</span></div>
+        <div><b>7</b><span>授权专利</span></div>
+      </div>
+
+      <div class="teacher-cols">
+        <div>
+          <h5>研究方向</h5>
+          <p>量子系统控制（量子逻辑门制备、量子态镇定）／ 锂离子电池健康管理与剩余寿命预测 ／ 强化学习 ／ 时间序列分析</p>
+        </div>
+        <div>
+          <h5>学术服务</h5>
+          <p>CCC 分会场联合主席、CPCC 分会场主席；Automatica、IEEE SMC、IEEE TCYB、RESS、Applied Energy 等期刊审稿人；AMS《Mathematical Reviews》评论员。</p>
+        </div>
+        <div>
+          <h5>开课信息</h5>
+          <p>第 6 学期 · 32 学时（讲课 32 / 实验 0）· 8 周 16 次课 · 配套《现代控制理论实验》16 学时（0.5 学分）· 适用专业：自动化</p>
+        </div>
+        <div>
+          <h5>授课安排</h5>
+          <p>每周一、周四各 2 学时，连续 8 周完成 16 次课；答疑安排在课前课后与课程群，课件与讲义均按章发布，各 6 份。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 课程概览 ===== -->
+<section class="section alt" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">02 / OVERVIEW</div>
+      <div>
+        <div class="eyebrow">课程定位</div>
+        <h2>从“系统输出是什么”，到“系统内部发生了什么”</h2>
+        <p>《现代控制理论》是自动化专业的学科基础教育课程。课程在经典控制理论基础上，基于状态空间方法研究系统状态的运动规律，重在提高学生分析问题、解决问题的能力和创新意识。</p>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-body reveal">
+        <p class="about-lead">经典控制理论告诉你系统<em>“响应像什么”</em>；现代控制理论回答的是<em>“系统由什么构成、能被推到哪、怎样让它按意愿运动”</em>。</p>
+        <p>课程以状态空间模型为起点：第 1—2 章先建立状态的基本概念与状态空间表达式，掌握机理建模、由微分方程建模、由传递函数建模三条路径，以及由状态空间求传递函数阵、状态空间表达式的线性变换；这是全课程的地基。</p>
+        <p>第 3 章解决“给定初值与输入，系统会怎样演化”：线性定常齐次方程的解、状态转移矩阵的定义与四种算法（级数、Laplace 变换、线性变换、凯莱—哈密顿）、非齐次方程的解与本章小结。</p>
+        <p>第 4—5 章回答“系统能做什么”：能控性（教材亦称可控性）与能观测性的概念及两类判据、对偶关系、系统结构规范分解、传递函数阵的实现与最小实现；以及李雅普诺夫稳定性概念、判稳第一法与第二法、第二法在线性系统中的应用，并拓展到李雅普诺夫控制。</p>
+        <p>第 6 章回到设计：状态反馈与输出反馈、极点配置（直接代入法与 Ackermann 法）、输出反馈极点配置与系统镇定、状态观测器、带状态观测器的状态反馈系统，以及串联解耦与状态反馈解耦。每章都配有基于 MATLAB 的辅助分析作业，理论推导与数值验证互为印证。</p>
+      </div>
+
+      <ul class="path reveal d1">
+        <li>
+          <b>STEP 01 / 描述 · 第 1—2 章</b>
+          <h4>建立状态空间模型</h4>
+          <p>状态与状态空间表达式、机理建模、微分方程与传递函数建模、求传递函数阵、线性变换。</p>
+        </li>
+        <li>
+          <b>STEP 02 / 求解 · 第 3 章</b>
+          <h4>解状态方程</h4>
+          <p>齐次解与状态转移矩阵、矩阵指数的四种算法、非齐次解，回答系统如何演化。</p>
+        </li>
+        <li>
+          <b>STEP 03 / 分析 · 第 4—5 章</b>
+          <h4>看清能力边界与稳定性</h4>
+          <p>能控性、能观测性、对偶关系、规范分解、实现与最小实现；李雅普诺夫判稳两法。</p>
+        </li>
+        <li>
+          <b>STEP 04 / 综合 · 第 6 章</b>
+          <h4>反馈、观测与解耦</h4>
+          <p>状态反馈与输出反馈、极点配置、镇定、解耦控制、观测器与带观测器的状态反馈系统。</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 教学目标 ===== -->
+<section class="section" id="objectives">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">03 / OBJECTIVES</div>
+      <div>
+        <div class="eyebrow">教学目标</div>
+        <h2>四个课程目标：从建模走到设计</h2>
+        <p>课程目标与教学大纲逐条对应，每个目标支撑一个毕业要求观测点，并在考核中占独立权重——不是笼统的能力描述。</p>
+      </div>
+    </div>
+
+    <div class="obj-grid obj-grid-4">
+      <div class="obj-card reveal">
+        <div class="k">OBJECTIVE 01 · 观测点 1-2<i>01</i></div>
+        <h3>建模与结构分解</h3>
+        <p>能够基于状态空间建立控制系统的数学模型，并完成动态方程的结构分解与标准化。</p>
+        <ul>
+          <li>状态方程与输出方程的描述</li>
+          <li>传递函数、结构图、高阶微分方程与状态空间的互转</li>
+          <li>化动态方程为能控、能观、对角标准型</li>
+          <li>对应章节：第 1—2 章（10 学时）</li>
+        </ul>
+      </div>
+      <div class="obj-card reveal d1">
+        <div class="k">OBJECTIVE 02 · 观测点 2-2<i>02</i></div>
+        <h3>分析与判据运用</h3>
+        <p>能够基于状态空间方法分析系统，并用 MATLAB 完成辅助计算与验证。</p>
+        <ul>
+          <li>能控性、能观测性判别</li>
+          <li>李雅普诺夫方法判别线性系统稳定性</li>
+          <li>MATLAB 求动态解、判稳定性、判能控能观</li>
+          <li>对应章节：第 3—5 章（16 学时）</li>
+        </ul>
+      </div>
+      <div class="obj-card reveal d1">
+        <div class="k">OBJECTIVE 03 · 观测点 3-1<i>03</i></div>
+        <h3>控制器与观测器设计</h3>
+        <p>能够根据性能指标要求设计状态反馈控制器，并设计状态观测器。</p>
+        <ul>
+          <li>状态反馈与输出反馈</li>
+          <li>极点配置与系统镇定</li>
+          <li>全维观测器、降维观测器</li>
+          <li>对应章节：第 6 章（6 学时）</li>
+        </ul>
+      </div>
+      <div class="obj-card reveal d2">
+        <div class="k">OBJECTIVE 04 · 观测点 4-1<i>04</i></div>
+        <h3>对象分析与结果解释</h3>
+        <p>能够针对实际被控对象，分析系统的控制过程和运行结果。</p>
+        <ul>
+          <li>典型机电、军工背景对象建模</li>
+          <li>控制过程的现象解释</li>
+          <li>仿真结果与理论结论的对照</li>
+          <li>贯穿第 4—5 章案例与作业</li>
+        </ul>
+      </div>
+    </div>
+    <p class="obj-note">四个课程目标依次支撑毕业要求观测点 <b>1-2、2-2、3-1、4-1</b>，在课程总评中的权重分别为 <b>20%、40%、20%、20%</b>；考核结果同时用于课程目标达成度计算。</p>
+  </div>
+</section>
+
+<!-- ===== 04 课程思政 ===== -->
+<section class="section alt" id="values">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">04 / VALUES</div>
+      <div>
+        <div class="eyebrow">课程思政</div>
+        <h2>四个融入点，落在具体知识点上</h2>
+        <p>思政元素不额外占用学时，而是嵌在对应的教学内容里：讲人物、讲对象、讲定理的严密性、讲反馈的自省。</p>
+      </div>
+    </div>
+    <div class="ideal-grid reveal">
+      <div class="ideal">
+        <div class="no">POINT 01 · 绪论</div>
+        <h4>钱学森与工程控制论</h4>
+        <p>以我国杰出科学家钱学森为例，树立民族自豪感，引导敢于担当、勇于创新，把报国之志落到专业学习中。</p>
+      </div>
+      <div class="ideal">
+        <div class="no">POINT 02 · 状态空间模型</div>
+        <h4>军工背景对象建模</h4>
+        <p>以军工背景的控制对象建模，让学生理解建模精度与工匠精神的关联，将来能潜心科研、服务国家发展。</p>
+      </div>
+      <div class="ideal">
+        <div class="no">POINT 03 · 稳定性</div>
+        <h4>定理背后的严密性</h4>
+        <p>李雅普诺夫理论以严密定义与定理为基石，引导学生把崇尚科学、追求真理作为一种信念与精神境界。</p>
+      </div>
+      <div class="ideal">
+        <div class="no">POINT 04 · 状态反馈</div>
+        <h4>反馈即反躬自省</h4>
+        <p>状态反馈对个人相当于反躬自省：既要勇往直前、开拓进取，也要常自问自省，及时校正偏差。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 教学计划 ===== -->
+<section class="section" id="plan">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">05 / SCHEDULE</div>
+      <div>
+        <div class="eyebrow">教学计划</div>
+        <h2>8 周 16 次课，6 章一条主线</h2>
+        <p>每周 2 次课、每次 2 学时，共 32 学时（讲课 32 / 实验 0）。第 1 章绪论单独成篇（2 学时，沿控制理论发展史讲清为什么需要状态空间），第 2 章建立描述，第 3 章解决求解，第 4—5 章完成分析，第 6 章进入综合设计。每次课右侧可打开本讲目录、打开本章讲义；讲义与课件都按章打包，每章各一份，共 6 份讲义 + 6 份课件。</p>
+      </div>
+    </div>
+
+    <div class="hours reveal">
+      <div class="hrow"><div class="ch"><b>CH 01</b>绪论</div><div class="hbar"><i style="width:25%"></i></div><div class="hh">2 学时</div></div>
+      <div class="hrow"><div class="ch"><b>CH 02</b>控制系统的状态空间描述</div><div class="hbar"><i style="width:100%"></i></div><div class="hh">8 学时</div></div>
+      <div class="hrow"><div class="ch"><b>CH 03</b>状态方程的解</div><div class="hbar"><i style="width:50%"></i></div><div class="hh">4 学时</div></div>
+      <div class="hrow"><div class="ch"><b>CH 04</b>控制系统的可控性和可观性</div><div class="hbar"><i style="width:75%"></i></div><div class="hh">6 学时</div></div>
+      <div class="hrow"><div class="ch"><b>CH 05</b>控制系统的稳定性</div><div class="hbar"><i style="width:75%"></i></div><div class="hh">6 学时</div></div>
+      <div class="hrow"><div class="ch"><b>CH 06</b>控制系统的综合</div><div class="hbar"><i style="width:75%"></i></div><div class="hh">6 学时</div></div>
+    </div>
+
+    <div class="plan-head reveal">
+      <div class="tabs" id="tabs"></div>
+      <div class="plan-note" id="planNote">ALL CHAPTERS · 16 SESSIONS · 32 HOURS</div>
+    </div>
+
+    <div class="lec-list" id="lecList"></div>
+
+    <div class="cw reveal">
+      <div class="cw-head">
+        <h4>课件与讲义下载<small>按章各一份：课件 C01–C06、讲义 N01–N06，共 12 个 PDF</small></h4>
+        <p>COURSEWARE + NOTES · 12 FILES</p>
+      </div>
+      <div class="cw-grid">
+        <div class="cw-card"><b>CH.01</b><span>绪论</span><div class="cw-btns"><button type="button" data-course="1" title="第 1 章课件（C01.pdf）">课件 C01</button><button type="button" data-note="1" title="第 1 章讲义（N01.pdf）">讲义 N01</button></div></div>
+        <div class="cw-card"><b>CH.02</b><span>状态空间描述</span><div class="cw-btns"><button type="button" data-course="2" title="第 2 章课件（C02.pdf）">课件 C02</button><button type="button" data-note="2" title="第 2 章讲义（N02.pdf）">讲义 N02</button></div></div>
+        <div class="cw-card"><b>CH.03</b><span>状态方程的解</span><div class="cw-btns"><button type="button" data-course="3" title="第 3 章课件（C03.pdf）">课件 C03</button><button type="button" data-note="3" title="第 3 章讲义（N03.pdf）">讲义 N03</button></div></div>
+        <div class="cw-card"><b>CH.04</b><span>可控性和可观性</span><div class="cw-btns"><button type="button" data-course="4" title="第 4 章课件（C04.pdf）">课件 C04</button><button type="button" data-note="4" title="第 4 章讲义（N04.pdf）">讲义 N04</button></div></div>
+        <div class="cw-card"><b>CH.05</b><span>稳定性</span><div class="cw-btns"><button type="button" data-course="5" title="第 5 章课件（C05.pdf）">课件 C05</button><button type="button" data-note="5" title="第 5 章讲义（N05.pdf）">讲义 N05</button></div></div>
+        <div class="cw-card"><b>CH.06</b><span>控制系统综合</span><div class="cw-btns"><button type="button" data-course="6" title="第 6 章课件（C06.pdf）">课件 C06</button><button type="button" data-note="6" title="第 6 章讲义（N06.pdf）">讲义 N06</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 配套实验课 ===== -->
+<section class="section alt" id="lab">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">06 / LAB</div>
+      <div>
+        <div class="eyebrow">配套实验课</div>
+        <h2>课内不排实验，同一学期单开一门实验课</h2>
+        <p>本课程 32 学时全部为讲课、实验学时为 0；与它配套的《现代控制理论实验》独立设课（课程代码 Z2315010513，0.5 学分 / 16 学时，全部为实验），先修课程就是本课程。4 个实验都在旋转倒立摆上完成：建模 → 极点配置 → 李雅普诺夫稳定控制 → 观测器设计，正好把第 2、5、6 章的分析与设计方法各跑一遍。实验报告要求给出仿真程序代码、模型图与运行结果，并回答思考题。每个实验配一份实验指导书（4 份，按实验单独成册），可直接在下面的实验卡里打开。</p>
+      </div>
+    </div>
+
+    <div class="hours reveal">
+      <div class="hrow"><div class="ch"><b>THEORY</b>理论课 · 现代控制理论</div><div class="hbar"><i style="width:67%"></i></div><div class="hh">32 学时</div></div>
+      <div class="hrow"><div class="ch"><b>LAB</b>实验课 · 现代控制理论实验</div><div class="hbar"><i style="width:33%"></i></div><div class="hh">16 学时</div></div>
+      <div class="hrow"><div class="ch"><b>TOTAL</b>同学期合计 · 2.5 学分</div><div class="hbar"><i style="width:100%"></i></div><div class="hh">48 学时</div></div>
+    </div>
+
+    <div class="obj-grid obj-grid-4">
+      <div class="obj-card reveal">
+        <div class="k">EXPERIMENT 01 · 4 学时 · 验证性 · 必做<i>01</i></div>
+        <h3>旋转倒立摆状态空间模型的建模与分析</h3>
+        <p>借助 MATLAB/Simulink 为旋转倒立摆建立线性与非线性状态空间模型，对比两者差异，并用 LQR 完成平衡控制。</p>
+        <ul>
+          <li>选取不同状态变量，各建一套线性模型</li>
+          <li>线性模型与非线性模型对比，分析差异来源</li>
+          <li>用 LQR 方法设计控制器并验证效果</li>
+          <li>对应理论：第 2 章 状态空间描述与线性变换</li>
+          <li>支撑课程目标 1 · 观测点 1-2</li>
+        </ul>
+        <div class="lab-dl"><button type="button" data-guide="01" title="实验 1 指导书（LAB01.pdf）">实验指导书</button><em>LAB01.pdf</em></div>
+      </div>
+      <div class="obj-card reveal d1">
+        <div class="k">EXPERIMENT 02 · 4 学时 · 验证性 · 必做<i>02</i></div>
+        <h3>状态反馈和极点配置</h3>
+        <p>用状态反馈把倒立摆的极点配置到期望位置，并实现平衡控制。</p>
+        <ul>
+          <li>按给定极点与自选极点分别计算反馈增益</li>
+          <li>用四阶标准龙格—库塔法数值验证控制效果</li>
+          <li>对应理论：第 6 章 状态反馈与极点配置</li>
+          <li>支撑课程目标 2 · 观测点 4-2</li>
+        </ul>
+        <div class="lab-dl"><button type="button" data-guide="02" title="实验 2 指导书（LAB02.pdf）">实验指导书</button><em>LAB02.pdf</em></div>
+      </div>
+      <div class="obj-card reveal">
+        <div class="k">EXPERIMENT 03 · 4 学时 · 综合性 · 必做<i>03</i></div>
+        <h3>基于李雅普诺夫稳定性理论的稳定控制</h3>
+        <p>按李雅普诺夫稳定性定理设计控制律，完成旋转倒立摆的平衡控制。</p>
+        <ul>
+          <li>按定理给出的步骤设计控制律</li>
+          <li>仿真观测控制效果并记录实验数据</li>
+          <li>对应理论：第 5 章 第二法与李雅普诺夫控制</li>
+          <li>支撑课程目标 3 · 观测点 5-3</li>
+        </ul>
+        <div class="lab-dl"><button type="button" data-guide="03" title="实验 3 指导书（LAB03.pdf）">实验指导书</button><em>LAB03.pdf</em></div>
+      </div>
+      <div class="obj-card reveal d1">
+        <div class="k">EXPERIMENT 04 · 4 学时 · 验证性 · 必做<i>04</i></div>
+        <h3>状态观测器的设计</h3>
+        <p>设计全维状态观测器，在 Simulink 中搭建带观测器的系统并与原系统对比。</p>
+        <ul>
+          <li>设计全维观测器并计算观测器参数</li>
+          <li>对比估计状态与真实状态的收敛过程</li>
+          <li>对应理论：第 6 章 状态观测器与分离特性</li>
+          <li>支撑课程目标 2 · 观测点 4-2</li>
+        </ul>
+        <div class="lab-dl"><button type="button" data-guide="04" title="实验 4 指导书（LAB04.pdf）">实验指导书</button><em>LAB04.pdf</em></div>
+      </div>
+    </div>
+
+    <p class="obj-note">考核方式为<b>实验过程 50% + 实验报告 50%</b>；三个实验课程目标权重分别为 <b>20%、40%、40%</b>，对应毕业要求观测点 <b>1-2、4-2、5-3</b>。四个实验均为必做、各 4 学时，实验设备为装有 MATLAB/Simulink 的计算机；部分实验以小组形式完成。</p>
+  </div>
+</section>
+
+<!-- ===== 07 互动演示 ===== -->
+<section class="section demo" id="demo">
+  <div class="wrap">
+    <noscript><div class="noscript"><b>提示：</b>本页的互动演示依赖 JavaScript。若下方图形显示为空白，请用系统浏览器（Chrome / Edge / Safari）打开本页，或在浏览器设置中允许脚本运行。</div></noscript>
+    <div class="sec-head reveal">
+      <div class="sec-num">07 / DEMO</div>
+      <div>
+        <div class="eyebrow">课堂演示</div>
+        <h2>六章十四例，把公式拖成直觉</h2>
+        <p>每章一组演示：第 1 章 1 例，第 2—6 章各 2—3 例，共 14 例。每个例子只做一件事——把该章最抽象的那一步变成可以拖动的量。左边看几何、右边看数据，数值与课上手算一致：学生先动手，再回黑板推导。</p>
+      </div>
+    </div>
+
+    <div class="dtabs reveal" role="tablist" aria-label="按章节切换演示">
+      <button class="dtab on" type="button" data-panel="d1" role="tab" aria-selected="true"><b>CH.1</b><em class="dcnt">1</em>绪论：为什么反馈</button>
+      <button class="dtab" type="button" data-panel="d2" role="tab" aria-selected="false"><b>CH.2</b><em class="dcnt">3</em>状态空间描述</button>
+      <button class="dtab" type="button" data-panel="d3" role="tab" aria-selected="false"><b>CH.3</b><em class="dcnt">2</em>方程的解</button>
+      <button class="dtab" type="button" data-panel="d4" role="tab" aria-selected="false"><b>CH.4</b><em class="dcnt">3</em>可控性判据</button>
+      <button class="dtab" type="button" data-panel="d5" role="tab" aria-selected="false"><b>CH.5</b><em class="dcnt">2</em>稳定性</button>
+      <button class="dtab" type="button" data-panel="d6" role="tab" aria-selected="false"><b>CH.6</b><em class="dcnt">3</em>控制系统综合</button>
+    </div>
+
+    <!-- D1 · 第 1 章 -->
+    <article class="dpanel on" id="d1">
+      <div class="dhead">
+        <h3><i>第 1 章 · 绪论</i>反馈让响应变快，代价写在稳态里</h3>
+        <em>CH.1 · 2 学时</em>
+      </div>
+      <p class="dtext">一阶对象 <b>ẋ = −a·x + a·u</b>（直流增益归一化为 1，开环时间常数 τ = 1/a）。开环时 <b>u = r</b>，输出按 τ 慢慢爬向 1；接入比例反馈 <b>u = K(r − x)</b> 后，闭环方程变成 <b>ẋ = −a(1+K)x + aK·r</b>：时间常数被压成 1/[a(1+K)]，但稳态值退到 <b>K/(1+K)</b>。拖动 K 与 a，看"快"和"准"这对矛盾怎么在同一张图上打架。</p>
+            <div class="dcase-head first"><b>例 1.1</b><span>一阶系统：开环与比例反馈</span><em>FEEDBACK</em></div>
+<div class="demo-grid">
+        <div class="panel">
+          <h4><span>阶跃响应：开环 vs 闭环</span><em>STEP RESPONSE</em></h4>
+          <canvas id="c1a"></canvas>
+        </div>
+        <div class="panel">
+          <h4><span>闭环指标</span><em>CLOSED LOOP</em></h4>
+          <div class="dside">
+            <div class="dmat" id="c1m"></div>
+            <div class="row"><span>闭环时间常数 τ<sub>c</sub></span><b id="c1t">—</b></div>
+            <div class="row"><span>灵敏度 S = 1/(1+K)</span><b id="c1sen">—</b></div>
+            <div class="row"><span>闭环稳态值</span><b id="c1yss">—</b></div>
+            <div class="verdict" id="c1v">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="field">
+          <label for="p1k"><span>反馈增益 K</span> <b id="p1kV">2.0</b></label>
+          <input type="range" id="p1k" min="0" max="20" step="0.2" value="2">
+        </div>
+        <div class="field">
+          <label for="p1a"><span>开环极点 a = 1/τ</span> <b id="p1aV">1.0</b></label>
+          <input type="range" id="p1a" min="0.4" max="3" step="0.1" value="1">
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>开环时间常数 τ</span><b id="p1m1">—</b></div>
+        <div class="metric"><span>闭环时间常数 τ<sub>c</sub></span><b id="p1m2">—</b></div>
+        <div class="metric"><span>调节时间 t<sub>s</sub> (2%)</span><b id="p1m3">—</b></div>
+        <div class="metric"><span>响应加快倍数</span><b id="p1m4">—</b></div>
+      </div>
+      <p class="demo-foot"><b>读图提示：</b>K = 0 时两条曲线重合，闭环退化成开环。K 增大，蓝线越陡（响应越快），但高度越低——比例反馈用稳态误差换速度。稳态误差 1 − K/(1+K) = 1/(1+K) 与灵敏度 S 是同一个数，这一点第 6 章用积分补偿（内模原理）补回来。</p>
+    </article>
+
+    <!-- D2 · 第 2 章 -->
+    <article class="dpanel" id="d2">
+      <div class="dhead">
+        <h3><i>第 2 章 · 控制系统的状态空间描述</i>一个传递函数，落成矩阵就不再是黑箱</h3>
+        <em>CH.2 · 8 学时</em>
+      </div>
+      <p class="dtext">二阶对象 <b>G(s) = ω<sub>n</sub><sup>2</sup> / (s<sup>2</sup> + 2ζω<sub>n</sub>s + ω<sub>n</sub><sup>2</sup>)</b> 的一组标准实现是能控标准型：<b>A = [ 0 1 ; −ω<sub>n</sub><sup>2</sup> −2ζω<sub>n</sub> ]</b>、<b>B = [ 0 1 ]<sup>T</sup></b>、<b>C = [ ω<sub>n</sub><sup>2</sup> 0 ]</b>、<b>D = 0</b>。矩阵里每个数都能追到一个物理量：ω<sub>n</sub> 管振荡快慢，ζ 管阻尼强弱。拖动它们，s 平面上的极点怎么挪，阶跃响应就怎么变。</p>
+            <div class="dcase-head first"><b>例 2.1</b><span>传递函数 → 能控标准型</span><em>REALIZATION</em></div>
+<div class="demo-grid">
+        <div class="panel">
+          <h4><span>极点位置与阻尼角 β</span><em>S-PLANE</em></h4>
+          <canvas id="c2a"></canvas>
+        </div>
+        <div class="panel">
+          <h4><span>单位阶跃响应 y(t)</span><em>STEP RESPONSE</em></h4>
+          <canvas id="c2b"></canvas>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="field">
+          <label for="p2w"><span>自然频率 ω<sub>n</sub></span> <b id="p2wV">1.5</b></label>
+          <input type="range" id="p2w" min="0.5" max="3" step="0.1" value="1.5">
+        </div>
+        <div class="field">
+          <label for="p2z"><span>阻尼比 ζ</span> <b id="p2zV">0.40</b></label>
+          <input type="range" id="p2z" min="0" max="1.3" step="0.05" value="0.4">
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>超调量 σ</span><b id="p2m1">—</b></div>
+        <div class="metric"><span>峰值时间 t<sub>p</sub></span><b id="p2m2">—</b></div>
+        <div class="metric"><span>阻尼比 ζ</span><b id="p2m3">—</b></div>
+        <div class="metric"><span>极点实部 −ζω<sub>n</sub></span><b id="p2m4">—</b></div>
+      </div>
+      <p class="demo-foot"><b>读图提示：</b>ζ = 0 时极点落在虚轴上，等幅振荡；0 &lt; ζ &lt; 1 时极点成共轭对，阻尼角 β = arccos ζ 张开，超调随之变小；ζ ≥ 1 时两个极点并到负实轴，曲线单调上升不再过冲。ω<sub>n</sub> 只改变极点离原点的距离——距离越远，响应越快。</p>
+    
+      <div class="dcase-head"><b>例 2.2</b><span>质量—弹簧—阻尼：从牛顿第二定律直接写出 A、B、C</span><em>MECHANICAL</em></div>
+      <p class="dtext">m·ẍ + c·ẋ + k·x = F。取状态 x<sub>1</sub> = 位移、x<sub>2</sub> = 速度，一步就能写下 <b>A = [ 0 1 ; −k/m −c/m ]</b>、<b>B = [ 0 1/m ]<sup>T</sup></b>、<b>C = [ 1 0 ]</b>。拖动质量 m、刚度 k、阻尼 c：矩阵里四个数跟着变，ω<sub>n</sub> = √(k/m)、ζ = c/(2√(km)) 也跟着变——机理建模这一步没有半点猜测。</p>
+      <div class="demo-grid">
+        <div class="panel">
+          <h4><span>位移阶跃响应 x(t)</span><em>STEP RESPONSE</em></h4>
+          <canvas id="c22a"></canvas>
+        </div>
+        <div class="panel">
+          <h4><span>状态空间矩阵</span><em>A / B / C</em></h4>
+          <div class="dside">
+            <div class="dmat" id="c22m"></div>
+            <div class="row"><span>ω<sub>n</sub> = √(k/m)</span><b id="c22w">—</b></div>
+            <div class="row"><span>ζ = c/(2√(km))</span><b id="c22z">—</b></div>
+            <div class="row"><span>稳态位移 F/k</span><b id="c22ss">—</b></div>
+            <div class="verdict" id="c22v">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="ctrl three">
+        <div class="field">
+          <label for="p22m"><span>质量 m</span> <b id="p22mV">1.0</b></label>
+          <input type="range" id="p22m" min="0.4" max="4" step="0.1" value="1">
+        </div>
+        <div class="field">
+          <label for="p22k"><span>刚度 k</span> <b id="p22kV">4.0</b></label>
+          <input type="range" id="p22k" min="1" max="16" step="0.2" value="4">
+        </div>
+        <div class="field">
+          <label for="p22c"><span>阻尼 c</span> <b id="p22cV">1.6</b></label>
+          <input type="range" id="p22c" min="0" max="6" step="0.1" value="1.6">
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>自然频率 ω<sub>n</sub></span><b id="p22m1">—</b></div>
+        <div class="metric"><span>阻尼比 ζ</span><b id="p22m2">—</b></div>
+        <div class="metric"><span>超调量 σ</span><b id="p22m3">—</b></div>
+        <div class="metric"><span>调节时间 t<sub>s</sub> (2%)</span><b id="p22m4">—</b></div>
+      </div>
+      <p class="demo-foot"><b>读图提示：</b>刚度 k 只抬高 ω<sub>n</sub>（振荡更快、稳态更小），阻尼 c 只改变 ζ。c = 0 时响应等幅振荡永远不停——A 的两个特征值落在虚轴上，这正是第 5 章要先划清的"临界稳定"。</p>
+
+      <div class="dcase-head"><b>例 2.3</b><span>换一组状态变量：A 变对角阵，系统一点没变</span><em>SIMILARITY</em></div>
+      <p class="dtext">A = [ 0 1 ; −a<sub>1</sub> −a<sub>2</sub> ] 的每个特征向量满足 v<sub>i</sub> = [1 λ<sub>i</sub>]<sup>T</sup>，把它们并成 T = [v<sub>1</sub> v<sub>2</sub>]，就有 <b>T<sup>−1</sup>AT = diag(λ<sub>1</sub>, λ<sub>2</sub>)</b>——同一个系统、两套坐标，传递函数一个字都不变。拖动 a<sub>1</sub>、a<sub>2</sub>，让两个特征值靠拢：重根时 T 退化，再也不能对角化。</p>
+      <div class="demo-grid">
+        <div class="panel">
+          <h4><span>特征值位置</span><em>EIGENVALUES</em></h4>
+          <canvas id="c23a"></canvas>
+        </div>
+        <div class="panel">
+          <h4><span>相似变换的结果</span><em>T<sup>−1</sup>AT</em></h4>
+          <div class="dside">
+            <div class="dmat" id="c23m"></div>
+            <div class="row"><span>λ<sub>1</sub> , λ<sub>2</sub></span><b id="c23ev">—</b></div>
+            <div class="row"><span>判别式 a<sub>2</sub><sup>2</sup> − 4a<sub>1</sub></span><b id="c23d">—</b></div>
+            <div class="row"><span>可对角化</span><b id="c23ok">—</b></div>
+            <div class="verdict" id="c23v">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="field">
+          <label for="p23a1"><span>系数 a<sub>1</sub></span> <b id="p23a1V">2.0</b></label>
+          <input type="range" id="p23a1" min="0.5" max="6" step="0.1" value="2">
+        </div>
+        <div class="field">
+          <label for="p23a2"><span>系数 a<sub>2</sub></span> <b id="p23a2V">3.0</b></label>
+          <input type="range" id="p23a2" min="-1" max="5" step="0.1" value="3">
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>λ<sub>1</sub></span><b id="p23m1">—</b></div>
+        <div class="metric"><span>λ<sub>2</sub></span><b id="p23m2">—</b></div>
+        <div class="metric"><span>特征向量 v<sub>1</sub></span><b id="p23m3">—</b></div>
+        <div class="metric"><span>稳定性</span><b id="p23m4">—</b></div>
+      </div>
+      <p class="demo-foot"><b>读图提示：</b>相异实根时可对角化，A 被拆成两个独立的一阶模态；共轭复根时 T 是复阵，实坐标下只能化成 2×2 的旋转块；重根时特征向量只剩一个，T 不可逆，只能写成约当型。第 4 章的结构分解，就是把这条思路推到多变量情形。</p>
+</article>
+
+    <!-- D3 · 第 3 章 -->
+    <article class="dpanel" id="d3">
+      <div class="dhead">
+        <h3><i>第 3 章 · 状态方程的解</i>解，就是两个模态各爬各的</h3>
+        <em>CH.3 · 4 学时</em>
+      </div>
+      <p class="dtext">取对角系统 <b>A = diag(λ<sub>1</sub>, λ<sub>2</sub>)</b>、初值 <b>x<sub>0</sub> = [1 1]<sup>T</sup></b>，状态转移矩阵 <b>Φ(t) = e<sup>At</sup> = diag(e<sup>λ<sub>1</sub>t</sup>, e<sup>λ<sub>2</sub>t</sup>)</b>，于是 <b>x(t) = Φ(t)x<sub>0</sub></b> 就是两条互不干扰的指数曲线。拖动 λ<sub>1</sub>、λ<sub>2</sub>：求"解"这件事，在这一步退化成"看两个指数往哪走"。</p>
+            <div class="dcase-head first"><b>例 3.1</b><span>对角系统的自由响应</span><em>MODES</em></div>
+<div class="demo-grid">
+        <div class="panel">
+          <h4><span>自由响应 x<sub>1</sub>(t) / x<sub>2</sub>(t)</span><em>FREE RESPONSE</em></h4>
+          <canvas id="c3a"></canvas>
+        </div>
+        <div class="panel">
+          <h4><span>状态转移矩阵与采样值</span><em>Φ(t) = e<sup>At</sup></em></h4>
+          <div class="dside">
+            <div class="dmat" id="c3m"></div>
+            <div class="row"><span>x<sub>1</sub>(2 s)</span><b id="c3x1">—</b></div>
+            <div class="row"><span>x<sub>2</sub>(2 s)</span><b id="c3x2">—</b></div>
+            <div class="row"><span>特征值</span><b id="c3ev">—</b></div>
+            <div class="verdict" id="c3v">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="field">
+          <label for="p3l1"><span>模态 λ<sub>1</sub></span> <b id="p3l1V">-0.5</b></label>
+          <input type="range" id="p3l1" min="-2.5" max="0.3" step="0.05" value="-0.5">
+        </div>
+        <div class="field">
+          <label for="p3l2"><span>模态 λ<sub>2</sub></span> <b id="p3l2V">-2.0</b></label>
+          <input type="range" id="p3l2" min="-2.5" max="0.3" step="0.05" value="-2">
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>λ<sub>1</sub></span><b id="p3m1">—</b></div>
+        <div class="metric"><span>λ<sub>2</sub></span><b id="p3m2">—</b></div>
+        <div class="metric"><span>主导模态</span><b id="p3m3">—</b></div>
+        <div class="metric"><span>衰减到 2% 的时间</span><b id="p3m4">—</b></div>
+      </div>
+      <p class="demo-foot"><b>读图提示：</b>λ 越负衰减越快，曲线先塌下去；λ 靠近 0，模态就赖着不走——abs(λ) 最小的那个模态决定整个系统的收尾速度（主导极点）。只要有一个 λ &gt; 0，指数就往上冲，第 5 章会用李雅普诺夫把这条判据重说一遍。</p>
+    
+      <div class="dcase-head"><b>例 3.2</b><span>全响应 = 零输入响应 + 零状态响应</span><em>SUPERPOSITION</em></div>
+      <p class="dtext">取 A = [ 0 1 ; −2 −3 ]、B = [ 0 1 ]<sup>T</sup>、初值 x<sub>0</sub> = [x<sub>01</sub> 0]<sup>T</sup>、输入 u = r（阶跃）。通解 <b>x(t) = e<sup>At</sup>x<sub>0</sub> + ∫<sub>0</sub><sup>t</sup>e<sup>A(t−τ)</sup>Bu(τ)dτ</b>：前一项只跟初值有关，后一项只跟输入有关。两条曲线各自算出来，相加就是真实轨迹——非齐次方程照样能用叠加。</p>
+      <div class="demo-grid">
+        <div class="panel">
+          <h4><span>三个分量 x<sub>1</sub>(t) 的叠加</span><em>DECOMPOSITION</em></h4>
+          <canvas id="c32a"></canvas>
+        </div>
+        <div class="panel">
+          <h4><span>分解与稳态</span><em>x(∞) = −A<sup>−1</sup>Bu</em></h4>
+          <div class="dside">
+            <div class="dmat" id="c32m"></div>
+            <div class="row"><span>x<sub>1</sub>(1 s)</span><b id="c32x1">—</b></div>
+            <div class="row"><span>x<sub>2</sub>(1 s)</span><b id="c32x2">—</b></div>
+            <div class="row"><span>稳态 x(∞)</span><b id="c32ss">—</b></div>
+            <div class="verdict" id="c32v">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="field">
+          <label for="p32x0"><span>初值 x<sub>01</sub></span> <b id="p32x0V">0.60</b></label>
+          <input type="range" id="p32x0" min="0" max="1.5" step="0.05" value="0.6">
+        </div>
+        <div class="field">
+          <label for="p32r"><span>输入幅值 r</span> <b id="p32rV">1.0</b></label>
+          <input type="range" id="p32r" min="0" max="2" step="0.1" value="1">
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>稳态 x<sub>1</sub>(∞)</span><b id="p32m1">—</b></div>
+        <div class="metric"><span>稳态 x<sub>2</sub>(∞)</span><b id="p32m2">—</b></div>
+        <div class="metric"><span>零输入分量 t=1 s</span><b id="p32m3">—</b></div>
+        <div class="metric"><span>零状态分量 t=1 s</span><b id="p32m4">—</b></div>
+      </div>
+      <p class="demo-foot"><b>读图提示：</b>零输入响应（灰）只由初值决定，A 稳定时它必然衰减到 0；零状态响应（青）从 0 起，最终停在 −A<sup>−1</sup>Bu。真正决定"稳态在哪"的只有后半项，这也是第 6 章加前馈、加积分之前必须先把稳态算清楚的原因。</p>
+</article>
+
+    <!-- D4 · 第 4 章 -->
+    <article class="dpanel" id="d4">
+      <div class="dhead">
+        <h3><i>第 4 章 · 可控性和可观性</i>B 只要躲开特征向量，二阶就完全能控</h3>
+        <em>CH.4 · 6 学时</em>
+      </div>
+      <p class="dtext">固定 <b>A = [ 0 1 ; −2 −3 ]</b>（特征值 −1、−2，特征向量 [1 −1]<sup>T</sup>、[1 −2]<sup>T</sup>），只改输入矩阵 <b>B = [b<sub>1</sub> b<sub>2</sub>]<sup>T</sup></b>。能控性矩阵 <b>Q<sub>c</sub> = [ B  AB ]</b> 的行列式为 <b>−(2b<sub>1</sub>+b<sub>2</sub>)(b<sub>1</sub>+b<sub>2</sub>)</b>——两个因子正好是"B 与某条特征向量共线"的条件。拖动 b<sub>1</sub>、b<sub>2</sub>，让它撞上那两条线看看。</p>
+            <div class="dcase-head first"><b>例 4.1</b><span>能控性矩阵的行列式</span><em>CONTROLLABILITY</em></div>
+<div class="demo-grid">
+        <div class="panel">
+          <h4><span>B 平面上的不能控集合</span><em>B-PLANE</em></h4>
+          <canvas id="c4a"></canvas>
+        </div>
+        <div class="panel">
+          <h4><span>能控性矩阵与判据</span><em>Q<sub>c</sub> = [ B  AB ]</em></h4>
+          <div class="dside">
+            <div class="dmat" id="c4m"></div>
+            <div class="row"><span>det Q<sub>c</sub></span><b id="c4det">—</b></div>
+            <div class="row"><span>rank Q<sub>c</sub></span><b id="c4rank">—</b></div>
+            <div class="row"><span>可控模态数</span><b id="c4mode">—</b></div>
+            <div class="verdict" id="c4v">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="field">
+          <label for="p4b1"><span>输入矩阵 b<sub>1</sub></span> <b id="p4b1V">0.00</b></label>
+          <input type="range" id="p4b1" min="-1" max="1" step="0.02" value="0">
+        </div>
+        <div class="field">
+          <label for="p4b2"><span>输入矩阵 b<sub>2</sub></span> <b id="p4b2V">1.00</b></label>
+          <input type="range" id="p4b2" min="-1" max="1" step="0.02" value="1">
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>det Q<sub>c</sub></span><b id="p4m1">—</b></div>
+        <div class="metric"><span>rank Q<sub>c</sub></span><b id="p4m2">—</b></div>
+        <div class="metric"><span>判据结论</span><b id="p4m3">—</b></div>
+        <div class="metric"><span>B 与特征向量的夹角</span><b id="p4m4">—</b></div>
+      </div>
+      <p class="demo-foot"><b>读图提示：</b>灰线是 det Q<sub>c</sub> = 0 的两条边界（b<sub>2</sub> = −b<sub>1</sub>、b<sub>2</sub> = −2b<sub>1</sub>），线上 rank 掉到 1，系统不能控；越靠近线，越难控（能控性矩阵接近奇异，控制能量需求暴增）。这就是"能控"这个词的几何含义——输入不在特征向量方向上，两个模态就都推得动。</p>
+    
+      <div class="dcase-head"><b>例 4.2</b><span>能观性：把 B 换成 C，判据一模一样</span><em>OBSERVABILITY</em></div>
+      <p class="dtext">同一套 A，输入换成输出：<b>C = [c<sub>1</sub> c<sub>2</sub>]</b>，能观性矩阵 <b>Q<sub>o</sub> = [ C ; CA ]</b>。算出行列式还是 <b>−(2c<sub>1</sub>+c<sub>2</sub>)(c<sub>1</sub>+c<sub>2</sub>)</b>——和能控性那两个因子完全相同。这就是对偶原理：(A, B) 能控 ⇔ (A<sup>T</sup>, B<sup>T</sup>) 能观，把 B 转置成 C 就换了个说法。</p>
+      <div class="demo-grid">
+        <div class="panel">
+          <h4><span>C 平面上的不能观集合</span><em>C-PLANE</em></h4>
+          <canvas id="c42a"></canvas>
+        </div>
+        <div class="panel">
+          <h4><span>能观性矩阵与判据</span><em>Q<sub>o</sub> = [ C ; CA ]</em></h4>
+          <div class="dside">
+            <div class="dmat" id="c42m"></div>
+            <div class="row"><span>det Q<sub>o</sub></span><b id="c42det">—</b></div>
+            <div class="row"><span>rank Q<sub>o</sub></span><b id="c42rank">—</b></div>
+            <div class="row"><span>可观模态数</span><b id="c42mode">—</b></div>
+            <div class="verdict" id="c42v">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="field">
+          <label for="p42c1"><span>输出矩阵 c<sub>1</sub></span> <b id="p42c1V">1.00</b></label>
+          <input type="range" id="p42c1" min="-1" max="1" step="0.02" value="1">
+        </div>
+        <div class="field">
+          <label for="p42c2"><span>输出矩阵 c<sub>2</sub></span> <b id="p42c2V">0.00</b></label>
+          <input type="range" id="p42c2" min="-1" max="1" step="0.02" value="0">
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>det Q<sub>o</sub></span><b id="p42m1">—</b></div>
+        <div class="metric"><span>rank Q<sub>o</sub></span><b id="p42m2">—</b></div>
+        <div class="metric"><span>判据结论</span><b id="p42m3">—</b></div>
+        <div class="metric"><span>C 与特征向量的夹角</span><b id="p42m4">—</b></div>
+      </div>
+      <p class="demo-foot"><b>读图提示：</b>C 落在特征向量上时，那个模态在输出端完全隐身——rank 掉到 1，系统不能观，再快的观测器也估不出它。注意两张图的四条边界是同一组直线，这正是对偶的几何含义：能控看"输入推不推得动"，能观看"输出看不看得见"。</p>
+
+      <div class="dcase-head"><b>例 4.3</b><span>能控还要算代价：Gramian 的最小特征值</span><em>CONTROL EFFORT</em></div>
+      <p class="dtext">能把状态推到目标是一回事，要花多大力气是另一回事。把 x(0) 推到 x(T) 的最小能量是 <b>E = x<sup>T</sup>W<sub>c</sub><sup>−1</sup>x</b>，其中 <b>W<sub>c</sub> = ∫<sub>0</sub><sup>T</sup>e<sup>At</sup>BB<sup>T</sup>e<sup>A<sup>T</sup>t</sup>dt</b> 是能控性 Gramian。B 越靠近特征向量，W<sub>c</sub> 越接近奇异，E 就越爆炸。固定 b<sub>2</sub> = 1 扫 b<sub>1</sub>，看 λ<sub>min</sub>(W<sub>c</sub>) 怎么掉进零。</p>
+      <div class="demo-grid">
+        <div class="panel">
+          <h4><span>λ<sub>min</sub>(W<sub>c</sub>) 随 b<sub>1</sub> 的变化</span><em>SWEEP</em></h4>
+          <canvas id="c43a"></canvas>
+        </div>
+        <div class="panel">
+          <h4><span>T = 1 s 的 Gramian</span><em>W<sub>c</sub></em></h4>
+          <div class="dside">
+            <div class="dmat" id="c43m"></div>
+            <div class="row"><span>λ<sub>min</sub> / λ<sub>max</sub></span><b id="c43ev">—</b></div>
+            <div class="row"><span>条件数 λ<sub>max</sub>/λ<sub>min</sub></span><b id="c43cond">—</b></div>
+            <div class="row"><span>能量 E（x → [1 0]<sup>T</sup>）</span><b id="c43e">—</b></div>
+            <div class="verdict" id="c43v">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="field">
+          <label for="p43b1"><span>输入矩阵 b<sub>1</sub></span> <b id="p43b1V">0.00</b></label>
+          <input type="range" id="p43b1" min="-1" max="1" step="0.02" value="0">
+        </div>
+        <div class="field">
+          <label for="p43b2"><span>输入矩阵 b<sub>2</sub></span> <b id="p43b2V">1.00</b></label>
+          <input type="range" id="p43b2" min="-1" max="1" step="0.02" value="1">
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>λ<sub>min</sub>(W<sub>c</sub>)</span><b id="p43m1">—</b></div>
+        <div class="metric"><span>λ<sub>max</sub>(W<sub>c</sub>)</span><b id="p43m2">—</b></div>
+        <div class="metric"><span>所需能量 E</span><b id="p43m3">—</b></div>
+        <div class="metric"><span>可控制性</span><b id="p43m4">—</b></div>
+      </div>
+      <p class="demo-foot"><b>读图提示：</b>λ<sub>min</sub> 的两个零点正好落在 b<sub>1</sub> = −1 与 b<sub>1</sub> = −0.5（对应 b<sub>2</sub> = −b<sub>1</sub>、b<sub>2</sub> = −2b<sub>1</sub>）——还是那两条特征向量。工程上"能控"是个 0/1 判断，"好不好控"要看这个最小特征值：它小两个数量级，控制电压就要大两个数量级。</p>
+</article>
+
+    <!-- D5 · 第 5 章 -->
+    <article class="dpanel" id="d5">
+      <div class="dhead">
+        <h3><i>第 5 章 · 控制系统的稳定性</i>不解方程，只解一个矩阵方程</h3>
+        <em>CH.5 · 6 学时</em>
+      </div>
+      <p class="dtext">取 <b>A = [ 0 1 ; a<sub>21</sub> a<sub>22</sub> ]</b>，任选对称正定矩阵 <b>Q = I</b>，解李雅普诺夫方程 <b>A<sup>T</sup>P + PA = −I</b>。定理说：<b>P 正定 ⇔ A 渐近稳定</b>。拖动 a<sub>21</sub>、a<sub>22</sub>：左下的相轨迹会收敛或散开，右边的 P 也跟着改判——两条完全不同的路，给出同一个答案。</p>
+            <div class="dcase-head first"><b>例 5.1</b><span>李雅普诺夫方程的可解性</span><em>LYAPUNOV</em></div>
+<div class="demo-grid">
+        <div class="panel">
+          <h4><span>相平面轨迹簇 x₁–x₂</span><em>PHASE PORTRAIT</em></h4>
+          <canvas id="c5a"></canvas>
+        </div>
+        <div class="panel">
+          <h4><span>李雅普诺夫方程的解</span><em>A<sup>T</sup>P + PA = −I</em></h4>
+          <div class="dside">
+            <div class="dmat" id="c5m"></div>
+            <div class="row"><span>tr A / det A</span><b id="c5tr">—</b></div>
+            <div class="row"><span>特征值</span><b id="c5ev">—</b></div>
+            <div class="row"><span>P 的顺序主子式</span><b id="c5min">—</b></div>
+            <div class="verdict" id="c5v">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="field">
+          <label for="p5a21"><span>参数 a<sub>21</sub></span> <b id="p5a21V">-2.0</b></label>
+          <input type="range" id="p5a21" min="-4" max="-0.2" step="0.1" value="-2">
+        </div>
+        <div class="field">
+          <label for="p5a22"><span>参数 a<sub>22</sub></span> <b id="p5a22V">-1.0</b></label>
+          <input type="range" id="p5a22" min="-2" max="2" step="0.1" value="-1">
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>tr A</span><b id="p5m1">—</b></div>
+        <div class="metric"><span>det A</span><b id="p5m2">—</b></div>
+        <div class="metric"><span>P 是否正定</span><b id="p5m3">—</b></div>
+        <div class="metric"><span>稳定性判定</span><b id="p5m4">—</b></div>
+      </div>
+      <p class="demo-foot"><b>读图提示：</b>二阶系统的稳定条件是 tr A &lt; 0 且 det A &gt; 0，即两个特征值都在左半平面。a<sub>22</sub> 过零时极点从复平面穿到虚轴，P 的最小主子式同时变号——李雅普诺夫判据和 Routh 判据在这里是同一件事的两种说法。</p>
+    
+      <div class="dcase-head"><b>例 5.2</b><span>三阶系统：Routh 表在左，根在右</span><em>ROUTH</em></div>
+      <p class="dtext">把 A 写成伴随形式 <b>A = [0 1 0 ; 0 0 1 ; −a<sub>0</sub> −a<sub>1</sub> −a<sub>2</sub>]</b>，特征多项式就是 <b>s<sup>3</sup> + a<sub>2</sub>s<sup>2</sup> + a<sub>1</sub>s + a<sub>0</sub></b>。Routh 表首列 1、a<sub>2</sub>、(a<sub>1</sub>a<sub>2</sub>−a<sub>0</sub>)/a<sub>2</sub>、a<sub>0</sub> 全同号才稳定——不必解三次方程。拖动三个系数，右边的根越过虚轴，左边的表在同一刻变号。</p>
+      <div class="demo-grid">
+        <div class="panel">
+          <h4><span>三个特征根</span><em>S-PLANE</em></h4>
+          <canvas id="c52a"></canvas>
+        </div>
+        <div class="panel">
+          <h4><span>Routh 表首列</span><em>ROUTH ARRAY</em></h4>
+          <div class="dside">
+            <div class="dmat" id="c52m"></div>
+            <div class="row"><span>a<sub>1</sub>a<sub>2</sub> − a<sub>0</sub></span><b id="c52crit">—</b></div>
+            <div class="row"><span>max Re(λ)</span><b id="c52re">—</b></div>
+            <div class="row"><span>a<sub>2</sub> / a<sub>0</sub></span><b id="c52coef">—</b></div>
+            <div class="verdict" id="c52v">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="ctrl three">
+        <div class="field">
+          <label for="p52a0"><span>常数项 a<sub>0</sub></span> <b id="p52a0V">2.0</b></label>
+          <input type="range" id="p52a0" min="0.2" max="12" step="0.1" value="2">
+        </div>
+        <div class="field">
+          <label for="p52a1"><span>一次项 a<sub>1</sub></span> <b id="p52a1V">3.0</b></label>
+          <input type="range" id="p52a1" min="0.2" max="10" step="0.1" value="3">
+        </div>
+        <div class="field">
+          <label for="p52a2"><span>二次项 a<sub>2</sub></span> <b id="p52a2V">2.0</b></label>
+          <input type="range" id="p52a2" min="0.2" max="6" step="0.1" value="2">
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>a<sub>1</sub>a<sub>2</sub> − a<sub>0</sub></span><b id="p52m1">—</b></div>
+        <div class="metric"><span>Routh 首列符号</span><b id="p52m2">—</b></div>
+        <div class="metric"><span>右半平面根数</span><b id="p52m3">—</b></div>
+        <div class="metric"><span>稳定性</span><b id="p52m4">—</b></div>
+      </div>
+      <p class="demo-foot"><b>读图提示：</b>三个系数都是正数还不够，必须 a<sub>1</sub>a<sub>2</sub> &gt; a<sub>0</sub>——把 a<sub>0</sub> 拖大，一对共轭根会从左半平面穿过虚轴，Routh 表第三行同步变负。首列符号变化的次数，正好等于右半平面的根数（Routh-Hurwitz 定理）。</p>
+</article>
+
+    <!-- D6 · 第 6 章 -->
+    <article class="dpanel" id="d6">
+      <div class="dhead">
+        <h3><i>第 6 章 · 控制系统综合</i>极点位置，被增益直接改写</h3>
+        <em>CH.6 · 6 学时</em>
+      </div>
+      <p class="dtext">给定二阶对象 <b>ẋ = Ax + Bu</b>，<b>A = [ 0 1 ; 0 −2 ]</b>、<b>B = [ 0 1 ]<sup>T</sup></b>。加上状态反馈 <b>u = −(k<sub>1</sub>x<sub>1</sub> + k<sub>2</sub>x<sub>2</sub>) + k<sub>1</sub>r</b>，闭环特征多项式变成 <b>s<sup>2</sup> + (2+k<sub>2</sub>)s + k<sub>1</sub></b>——两个增益就是两个极点。拖动 k<sub>1</sub>、k<sub>2</sub>，看极点怎么走、相轨迹怎么绕。</p>
+            <div class="dcase-head first"><b>例 6.1</b><span>状态反馈极点配置</span><em>POLE PLACEMENT</em></div>
+<div class="demo-grid">
+        <div class="panel">
+          <h4><span>开环 / 闭环极点</span><em>S-PLANE</em></h4>
+          <canvas id="c6a"></canvas>
+        </div>
+        <div class="panel">
+          <h4><span>相平面轨迹 x₁–x₂</span><em>PHASE PORTRAIT</em></h4>
+          <canvas id="c6b"></canvas>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="field">
+          <label for="p6k1"><span>位置反馈增益 k<sub>1</sub></span> <b id="p6k1V">4.0</b></label>
+          <input type="range" id="p6k1" min="1" max="16" step="0.5" value="4">
+        </div>
+        <div class="field">
+          <label for="p6k2"><span>速度反馈增益 k<sub>2</sub></span> <b id="p6k2V">2.0</b></label>
+          <input type="range" id="p6k2" min="0" max="8" step="0.2" value="2">
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>超调量 σ</span><b id="p6m1">—</b></div>
+        <div class="metric"><span>调节时间 t<sub>s</sub> (2%)</span><b id="p6m2">—</b></div>
+        <div class="metric"><span>阻尼比 ζ</span><b id="p6m3">—</b></div>
+        <div class="metric"><span>闭环极点实部</span><b id="p6m4">—</b></div>
+      </div>
+      <p class="demo-foot"><b>读图提示：</b>k<sub>1</sub> 决定 ω<sub>n</sub><sup>2</sup>、k<sub>2</sub> 决定 2ζω<sub>n</sub>。k<sub>1</sub> 增大，两个极点沿虚轴方向张开、振荡频率升高；k<sub>2</sub> 增大，极点整体左移、阻尼变强。当 (2+k<sub>2</sub>)<sup>2</sup> ≥ 4k<sub>1</sub> 时极点在负实轴上重合，相轨迹单调收敛不再绕圈——这正是第 14 次课要手算的临界阻尼落点。</p>
+    
+      <div class="dcase-head"><b>例 6.2</b><span>全维状态观测器：误差自己往零点跑</span><em>OBSERVER</em></div>
+      <p class="dtext">对象 A = [ 0 1 ; 0 −2 ]、C = [1 0]——只能量到位移 x<sub>1</sub>。构造 <b>x̂′ = Ax̂ + Bu + L(y − Cx̂)</b>，误差 <b>e = x − x̂</b> 满足 <b>e′ = (A − LC)e</b>，特征多项式 <b>s<sup>2</sup> + (l<sub>1</sub>+2)s + (2l<sub>1</sub>+l<sub>2</sub>)</b>。观测器的收敛速度只由 A−LC 的极点决定，和控制器互不干扰。</p>
+      <div class="demo-grid">
+        <div class="panel">
+          <h4><span>观测器极点 A−LC</span><em>S-PLANE</em></h4>
+          <canvas id="c62a"></canvas>
+        </div>
+        <div class="panel">
+          <h4><span>估计误差 e(t) = x − x̂</span><em>ERROR DECAY</em></h4>
+          <canvas id="c62b"></canvas>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="field">
+          <label for="p62l1"><span>观测器增益 l<sub>1</sub></span> <b id="p62l1V">6.0</b></label>
+          <input type="range" id="p62l1" min="0" max="12" step="0.2" value="6">
+        </div>
+        <div class="field">
+          <label for="p62l2"><span>观测器增益 l<sub>2</sub></span> <b id="p62l2V">8.0</b></label>
+          <input type="range" id="p62l2" min="0" max="20" step="0.5" value="8">
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>λ(A−LC)</span><b id="p62m1">—</b></div>
+        <div class="metric"><span>阻尼比 ζ<sub>o</sub></span><b id="p62m2">—</b></div>
+        <div class="metric"><span>误差衰减到 2% 的时间</span><b id="p62m3">—</b></div>
+        <div class="metric"><span>观测器比控制器快</span><b id="p62m4">—</b></div>
+      </div>
+      <p class="demo-foot"><b>读图提示：</b>l<sub>1</sub> 决定极点实部的和、l<sub>2</sub> 决定虚部能不能张开。工程惯例是把观测器极点配得比控制器快 2—5 倍（右下的倍数），让 x̂ 很快追上 x，闭环才近似等于"状态全可测"的理想情形；代价是增益变大、对测量噪声更敏感。</p>
+
+      <div class="dcase-head"><b>例 6.3</b><span>把估计值接进反馈：四阶闭环分两半</span><em>SEPARATION</em></div>
+      <p class="dtext">把状态反馈换成观测器估计值 <b>u = −(k<sub>1</sub>x̂<sub>1</sub> + k<sub>2</sub>x̂<sub>2</sub>) + k<sub>1</sub>r</b>，闭环特征多项式立刻分解成两半：控制器那对 <b>s<sup>2</sup>+(2+k<sub>2</sub>)s+k<sub>1</sub></b> 与观测器那对 <b>s<sup>2</sup>+(l<sub>1</sub>+2)s+(2l<sub>1</sub>+l<sub>2</sub>)</b>，互不干扰——这就是分离原理。k<sub>1</sub>、k<sub>2</sub> 固定在例 6.1 的默认值，只拖 l<sub>1</sub>、l<sub>2</sub>。</p>
+      <div class="demo-grid">
+        <div class="panel">
+          <h4><span>四个闭环极点</span><em>S-PLANE</em></h4>
+          <canvas id="c63a"></canvas>
+        </div>
+        <div class="panel">
+          <h4><span>输出阶跃响应 y(t)</span><em>OUTPUT</em></h4>
+          <canvas id="c63b"></canvas>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="field">
+          <label for="p63l1"><span>观测器增益 l<sub>1</sub></span> <b id="p63l1V">6.0</b></label>
+          <input type="range" id="p63l1" min="0" max="12" step="0.2" value="6">
+        </div>
+        <div class="field">
+          <label for="p63l2"><span>观测器增益 l<sub>2</sub></span> <b id="p63l2V">8.0</b></label>
+          <input type="range" id="p63l2" min="0" max="20" step="0.5" value="8">
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>控制器极点</span><b id="p63m1">—</b></div>
+        <div class="metric"><span>观测器极点</span><b id="p63m2">—</b></div>
+        <div class="metric"><span>超调量 σ</span><b id="p63m3">—</b></div>
+        <div class="metric"><span>调节时间 t<sub>s</sub> (2%)</span><b id="p63m4">—</b></div>
+      </div>
+      <p class="demo-foot"><b>读图提示：</b>观测器极点（金）离虚轴越远，输出曲线起头那段"抖动"收得越快；但曲线的终值与超调仍由控制器极点（蓝）决定。四阶系统看起来像两个独立的二阶系统叠在一起，这正是第 16 次课要证的结论。</p>
+</article>
+  </div>
+</section>
+
+<!-- ===== 08 课程考核 ===== -->
+<section class="section alt" id="assessment">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">08 / ASSESSMENT</div>
+      <div>
+        <div class="eyebrow">课程考核</div>
+        <h2>随堂测验 27% · 作业 33% · <span style="white-space:nowrap">期末 40%</span></h2>
+        <p>考核方式为随堂测验、课后作业与期末考试。三种方式按课程目标分别加权，既生成总评成绩，也用于四个课程目标的达成度评价。</p>
+      </div>
+    </div>
+
+    <div class="assess">
+      <div class="donut-wrap reveal">
+        <div class="donut"></div>
+        <div class="donut-center">
+          <div>
+            <b>100</b>
+            <span>TOTAL SCORE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal d1">
+        <ul class="legend">
+          <li>
+            <i style="background:#3B6DE0"></i>
+            <span class="name">随堂测验<small>学习通选择性题目 + 纸质课堂测验，全学期 4 次</small></span>
+            <b>27%</b>
+          </li>
+          <li>
+            <i style="background:#7FA6FF"></i>
+            <span class="name">课后作业<small>每章 10—15 题，全学期 5 次，含 MATLAB 题</small></span>
+            <b>33%</b>
+          </li>
+          <li style="border-bottom:0">
+            <i style="background:#E2B45C"></i>
+            <span class="name">期末考试<small>闭卷；三部分权重 0.25 / 0.50 / 0.25</small></span>
+            <b>40%</b>
+          </li>
+        </ul>
+        <p class="assess-note">总评 = 随堂 27% + 作业 33% + 期末 40%。四个课程目标在总评中的权重依次为 20%、40%、20%、20%，达成度结果对接毕业要求观测点 1-2、2-2、3-1、4-1。</p>
+      </div>
+    </div>
+
+    <table class="rules reveal">
+      <thead>
+        <tr>
+          <th style="width:13%">考核项</th>
+          <th style="width:8%">占比</th>
+          <th style="width:37%">形式</th>
+          <th>主要考察</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>随堂测验</td>
+          <td data-label="占比">27%</td>
+          <td data-label="形式">学习通选择性题目测试 + 纸质课堂测验；全学期 4 次，分布在建模、能控能观、反馈设计等节点</td>
+          <td data-label="主要考察">当堂概念辨析与推导准确性；有个人思考与发散性表述可加 1—10 分</td>
+        </tr>
+        <tr>
+          <td>课后作业</td>
+          <td data-label="占比">33%</td>
+          <td data-label="形式">每章约 10—15 题，全学期 5 次；每个课程目标都配有基于 MATLAB 的作业题</td>
+          <td data-label="主要考察">推导是否完整清晰、证明是否严谨、MATLAB 分析资料是否齐全</td>
+        </tr>
+        <tr>
+          <td>期末考试</td>
+          <td data-label="占比">40%</td>
+          <td data-label="形式">闭卷。三部分权重 0.25 / 0.50 / 0.25：建模与求解、能控能观与结构分解、反馈与观测器设计</td>
+          <td data-label="主要考察">能否按物理系统建立模型并求解、能否判据分析并分解、能否完成设计</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="rules reveal" style="margin-top:34px">
+      <thead>
+        <tr>
+          <th style="width:25%">课程目标</th>
+          <th>随堂测验</th>
+          <th>课后作业</th>
+          <th>期末考试</th>
+          <th>目标权重</th>
+          <th>支撑观测点</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>目标 1 · 建模与结构分解</td><td data-label="随堂测验">4%</td><td data-label="课后作业">6%</td><td data-label="期末考试">10%</td><td data-label="目标权重">20%</td><td data-label="支撑观测点">1-2</td></tr>
+        <tr><td>目标 2 · 分析与判据运用</td><td data-label="随堂测验">8%</td><td data-label="课后作业">12%</td><td data-label="期末考试">20%</td><td data-label="目标权重">40%</td><td data-label="支撑观测点">2-2</td></tr>
+        <tr><td>目标 3 · 控制器与观测器设计</td><td data-label="随堂测验">5%</td><td data-label="课后作业">5%</td><td data-label="期末考试">10%</td><td data-label="目标权重">20%</td><td data-label="支撑观测点">3-1</td></tr>
+        <tr><td>目标 4 · 对象分析与结果解释</td><td data-label="随堂测验">10%</td><td data-label="课后作业">10%</td><td data-label="期末考试">0%</td><td data-label="目标权重">20%</td><td data-label="支撑观测点">4-1</td></tr>
+        <tr><td><b>环节合计</b></td><td data-label="随堂测验"><b>27%</b></td><td data-label="课后作业"><b>33%</b></td><td data-label="期末考试"><b>40%</b></td><td data-label="目标权重"><b>100%</b></td><td data-label="支撑观测点">—</td></tr>
+      </tbody>
+    </table>
+
+    <p class="assess-note" style="margin-top:28px">
+      评价标准沿用教学大纲的四档描述：90—100 分要求结果正确、推导完整、表述清晰；75—89 分结果基本正确、表述基本完整；60—74 分思路正确但结果不完整或间有错误；0—59 分概念不清、方法不当或结果错误。课程目标达成度由各环节加权求和得到，再按目标权重合成课程总达成度，并与学生问卷的定性评价结果取最小值作为最终评价。
+    </p>
+  </div>
+</section>
+
+<!-- ===== 09 资源 ===== -->
+<section class="section" id="resources">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">09 / RESOURCES</div>
+      <div>
+        <div class="eyebrow">教材与资源</div>
+        <h2>两本参考教材，一套工具链，<span style="white-space:nowrap">一批真案例</span></h2>
+        <p>以大纲指定参考书目为骨架，用 MATLAB 做辅助分析，用军工与工程背景案例做牵引。</p>
+      </div>
+    </div>
+
+    <div class="res-grid">
+      <div class="res-card reveal">
+        <div class="label">TEXTBOOK</div>
+        <h4>主教材</h4>
+        <p>刘豹、唐万生《现代控制理论》（第 3 版），机械工业出版社，2011；谢克明《现代控制理论》，清华大学出版社，2007。章节顺序与课程 6 章一一对应。</p>
+        <div class="meta">大纲参考书目 [1] [2] · 课后习题为主要作业来源</div>
+      </div>
+      <div class="res-card reveal d1">
+        <div class="label">REFERENCES</div>
+        <h4>课程衔接</h4>
+        <p>先修：线性代数、自动控制原理、复变函数与积分变换。后续：智能控制基础、人工智能。本课程是把这三门先修课接到“状态空间”上的枢纽。</p>
+        <div class="meta">先修 → 本课程 → 后续</div>
+      </div>
+      <div class="res-card reveal">
+        <div class="label">TOOLCHAIN</div>
+        <h4>仿真工具</h4>
+        <p>MATLAB Control System Toolbox（expm 求状态转移矩阵、ctrb/obsv 判能控能观、place 做极点配置、lyap 解李雅普诺夫方程），配合 Symbolic Math Toolbox 做符号推导核对。</p>
+        <div class="meta">每章配 MATLAB 辅助作业</div>
+      </div>
+      <div class="res-card reveal d1">
+        <div class="label">CASE LIBRARY</div>
+        <h4>装备案例库</h4>
+        <p>22 个兵工与工程背景案例：无人机姿态与航迹、卫星三轴稳定、鱼雷深度控制、坦克炮双向稳定、舰艇航向保持、雷达天线伺服等。</p>
+        <div class="meta">每例含机理建模 + 实算 + 代码</div>
+      </div>
+    </div>
+
+    <div class="gallery reveal">
+      <figure class="shot">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IcUTb6swEomRtixvpTzcL1Jtnag" alt="控制实验室中的倒立摆平台、示波器与仿真终端">
+        <figcaption><span>实验环境</span>仿真曲线与实物响应同台对照</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B6tTbdSYooru0Lx4JvgcV9eLnDb" alt="倒立摆控制实验平台">
+        <figcaption><span>实验平台</span>倒立摆：控制系统综合设计的物理原型</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10 FAQ ===== -->
+<section class="section tight alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">10 / FAQ</div>
+      <div>
+        <div class="eyebrow">常见问题</div>
+        <h2>开课前，你可能想问的几件事</h2>
+      </div>
+    </div>
+
+    <div class="faq reveal">
+      <div class="faq-item open">
+        <button class="faq-q"><span class="idx">Q1</span>需要什么先修基础？<span class="sign"></span></button>
+        <div class="faq-a"><p>线性代数、自动控制原理、复变函数与积分变换，三门都是大纲列明的先修课。其中线性代数最关键：矩阵求逆、特征值、相似对角化不熟练，第 2—3 章会明显吃力；复变函数与积分变换直接影响第 3 章求解状态方程的推导。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span class="idx">Q2</span>这门课有实验吗？<span class="sign"></span></button>
+        <div class="faq-a"><p>本课程课内实验学时为 0，32 学时全部为讲课；同一学期另有一门独立设课的《现代控制理论实验》（Z2315010513，0.5 学分 / 16 学时，全部为实验），先修课程就是本课程，4 个实验都在旋转倒立摆上完成，见「配套实验」一节。理论课的动手环节则放在课后作业里：用 expm 求状态转移矩阵、ctrb 与 obsv 判能控能观、place 做极点配置、lyap 解李雅普诺夫方程。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span class="idx">Q3</span>平时成绩怎么构成？<span class="sign"></span></button>
+        <div class="faq-a"><p>随堂测验 27% + 课后作业 33%，合计 60%。随堂测验全学期 4 次，安排在建模、能控能观、反馈设计等关键节点，形式为学习通选择性题目加纸质测验；作业 5 次，每章约 10—15 题。作业与测验中体现个人思考和发散性表述的，可加 1—10 分。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span class="idx">Q4</span>期末考试怎么考？<span class="sign"></span></button>
+        <div class="faq-a"><p>闭卷，占总评 40%，卷面分三部分加权：建模与求解 0.25、能控能观与结构分解 0.50、反馈与观测器设计 0.25。不考定理的死记硬背，考的是能不能把一个对象从建模、判据分析一路推到控制器设计。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span class="idx">Q5</span>课程目标和毕业要求是什么关系？<span class="sign"></span></button>
+        <div class="faq-a"><p>四个课程目标分别支撑毕业要求观测点 1-2、2-2、3-1、4-1，在总评中的权重依次为 20%、40%、20%、20%。期末与平时成绩会用于课程目标达成度计算，并与学生问卷的定性评价结果取最小值，作为本课程的最终达成评价。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <h5>COURSE</h5>
+        <p class="f-name">现代控制理论</p>
+        <p>中北大学 · 电气与控制工程学院<br>学科基础教育课程 · 必修 · 2 学分<br>32 学时 · 8 周 16 次课 · 课程代码 Y2315000205<br>配套《现代控制理论实验》16 学时 · 0.5 学分<br>状态空间方法：从建模、分析到综合设计</p>
+      </div>
+      <div>
+        <h5>NAVIGATION</h5>
+        <ul>
+          <li><a href="#teacher">主讲教师</a></li>
+          <li><a href="#about">课程概览</a></li>
+          <li><a href="#objectives">教学目标</a></li>
+          <li><a href="#values">课程思政</a></li>
+          <li><a href="#plan">教学计划</a></li>
+          <li><a href="#lab">配套实验</a></li>
+          <li><a href="#assessment">课程考核</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>CONTACT</h5>
+        <ul>
+          <li><a href="mailto:wenjie@nuc.edu.cn">wenjie@nuc.edu.cn</a></li>
+          <li>中北大学 电气与控制工程学院</li>
+          <li><a href="https://wenjie015.github.io/" target="_blank" rel="noopener">wenjie015.github.io</a></li>
+          <li>答疑：课前课后 / 课程群</li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 现代控制理论课程组</span>
+      <span>静态站点 · 可直接部署于 GitHub Pages</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== 讲义弹层 ===== -->
+<div class="modal" id="modal">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="关闭">×</button>
+    <div class="m-no" id="mNo">SESSION 01 / 16</div>
+    <h3 id="mTitle">绪论</h3>
+    <div class="m-en" id="mEn">第 1 周 · 周一 ｜ 第 1 章</div>
+    <ul class="m-outline" id="mOutline"></ul>
+    <div class="m-foot">
+      <button class="primary" id="mPdf">本章讲义 PDF</button>
+      <button data-close>关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   数据：16 次课（按教学日历）
+   ========================================================= */
+const MODULES = [
+  {id:1, name:'第一章 · 绪论', short:'绪论', range:[1,1]},
+  {id:2, name:'第二章 · 状态空间描述', short:'状态空间', range:[2,5]},
+  {id:3, name:'第三章 · 状态方程的解', short:'方程的解', range:[6,7]},
+  {id:4, name:'第四章 · 可控性与可观性', short:'可控可观', range:[8,10]},
+  {id:5, name:'第五章 · 稳定性', short:'稳定性', range:[11,13]},
+  {id:6, name:'第六章 · 控制系统综合', short:'综合设计', range:[14,16]}
+];
+
+const LECTURES = [
+  {
+    id:'01', mod:1, week:1, day:'周一', ch:'第 1 章',
+    title:'绪论：控制理论发展史与本课程定位', tags:['发展史','经典控制','现代控制'], assess:'',
+    outline:[
+      '自动控制技术与人类科技文明：从漏壶、都江堰到航天器',
+      '前期控制（1400 B.C.—1900）：计时机构与自动装置',
+      '经典控制前期与经典控制（1900—1950）：从反馈放大器到奈奎斯特判据、伯德图与根轨迹法',
+      '现代控制（1950— ）：状态空间法、最优控制、卡尔曼滤波与 H∞ 鲁棒控制',
+      '控制理论的知识结构：经典、现代、自适应、智能四代并列',
+      '本课程定位：为什么必须从传递函数走向状态空间（6 章主线）'
+    ]
+  },
+  {
+    id:'02', mod:2, week:1, day:'周四', ch:'第 2 章',
+    title:'状态的基本概念与状态空间表达式', tags:['状态变量','状态方程','输出方程'], assess:'',
+    outline:[
+      '状态、状态变量、状态向量与状态空间',
+      '状态空间表达式的一般形式（A、B、C、D）',
+      '状态方程与输出方程的物理含义',
+      '模拟结构图：积分器、加法器、比例器与箭头线',
+      '状态变量选取的非唯一性',
+      '例：三阶系统的状态空间表达式与其模拟结构图'
+    ]
+  },
+  {
+    id:'03', mod:2, week:2, day:'周一', ch:'第 2 章',
+    title:'传递函数与机理分析法建模', tags:['SISO','MIMO','机理建模'], assess:'测验',
+    outline:[
+      'SISO 系统：由状态空间求传递函数 g(s)=c(sI−A)⁻¹b+d',
+      'MIMO 系统：传递函数矩阵 G(s)=C(sI−A)⁻¹B+D',
+      '状态描述与经典描述的关系：极点即特征值',
+      '机理分析法建模的步骤：列写元件方程、选状态、消中间变量',
+      '例：RLC 网络与弹簧—质量—阻尼系统的状态变量选取',
+      '随堂测验：由机理直接列写状态空间表达式'
+    ]
+  },
+  {
+    id:'04', mod:2, week:2, day:'周四', ch:'第 2 章',
+    title:'由高阶微分方程与由传递函数建立状态空间表达式', tags:['相变量法','能控标准型','直接分解','并联分解'], assess:'',
+    outline:[
+      '由高阶微分方程写状态方程：相变量法，得能控标准型',
+      '能观标准型的取法：与能控标准型互为对偶',
+      '输入导数项 u<sup>(i)</sup>≠0 时的处理步骤',
+      '由传递函数求实现：直接分解法',
+      '并联分解法：部分分式与对角、约当实现',
+      '例题：同一传递函数的多种实现对比'
+    ]
+  },
+  {
+    id:'05', mod:2, week:3, day:'周一', ch:'第 2 章',
+    title:'状态空间表达式的线性变换', tags:['坐标变换','特征值','对角化'], assess:'作业',
+    outline:[
+      '线性变换 x=Pz 下状态空间表达的等价性',
+      '变换矩阵的构造与代入过程',
+      '特征值、特征向量与相似对角化',
+      '重特征根时的若当标准型处理',
+      '特征值与传递函数矩阵的不变性',
+      '作业：把给定系统化为对角标准型'
+    ]
+  },
+  {
+    id:'06', mod:3, week:3, day:'周四', ch:'第 3 章',
+    title:'齐次状态方程的解与状态转移矩阵', tags:['矩阵指数','自由响应','模态'], assess:'',
+    outline:[
+      '线性定常齐次状态方程的解 x(t)=Φ(t)x(0)',
+      '状态转移矩阵 Φ(t)=e<sup>At</sup> 的定义与物理意义',
+      'Φ(t) 的性质：Φ(0)=I、半群性、可逆性、导数关系',
+      '由特征值、特征向量理解系统模态',
+      '自由响应：各模态按 e<sup>λt</sup> 各自演化',
+      '例：二阶系统的自由响应与相图'
+    ]
+  },
+  {
+    id:'07', mod:3, week:4, day:'周一', ch:'第 3 章',
+    title:'状态转移矩阵的计算与非齐次方程的解', tags:['矩阵指数','Laplace','凯莱-哈密顿','卷积积分'], assess:'作业',
+    outline:[
+      '算法一：级数定义法',
+      '算法二：Laplace 变换法 L<sup>−1</sup>[(sI−A)<sup>−1</sup>]',
+      '算法三：线性变换法（相似对角化、约当块、构造变换阵 P）',
+      '算法四：凯莱—哈密顿法',
+      '非齐次状态方程的解：x(t)=Φ(t)x(0)+∫<sub>0</sub><sup>t</sup>Φ(t−τ)Bu(τ)dτ',
+      '例：单位阶跃输入下的状态响应；本章小结与作业'
+    ]
+  },
+  {
+    id:'08', mod:4, week:4, day:'周四', ch:'第 4 章',
+    title:'系统的能控性与能观测性：概念与判据', tags:['能控性','能观测性','判据'], assess:'测验',
+    outline:[
+      '能控性的直观含义与严格定义',
+      '判据一：Q<sub>c</sub>=[B AB … A<sup>n−1</sup>B] 满秩',
+      '判据二：对角标准型与约当块下的判据',
+      '输出能控性判据：Q<sub>ca</sub>=[CB … CA<sup>n−1</sup>B D]',
+      '能观测性的定义、判据一与判据二',
+      '随堂测验：判断给定系统的能控性与能观测性'
+    ]
+  },
+  {
+    id:'09', mod:4, week:5, day:'周一', ch:'第 4 章',
+    title:'对偶关系与按能控性、能观测性分解', tags:['对偶','规范分解','坐标变换'], assess:'',
+    outline:[
+      '对偶系统的构造：A→A<sup>T</sup>、B→C<sup>T</sup>、C→B<sup>T</sup>',
+      '对偶原理：能控性判据与能观测性判据互为镜像',
+      '结论迁移：一个判据、两处用法',
+      '按能控性分解：能控子空间与不能控子空间',
+      '按能观测性分解：能观子空间与不能观子空间',
+      '例题：二阶系统的按能控性分解与结构图'
+    ]
+  },
+  {
+    id:'10', mod:4, week:5, day:'周四', ch:'第 4 章',
+    title:'系统结构规范分解与传递函数阵的实现', tags:['规范分解','实现','最小实现'], assess:'作业',
+    outline:[
+      '四子空间：能控能观、能控不能观、不能控能观、不能控不能观',
+      '规范分解的坐标变换与分块形式',
+      '分解的意义：传递函数只由能控能观子系统决定',
+      '传递函数阵的实现问题与实现的非唯一性',
+      '最小实现：能控且能观的实现、零极点对消',
+      '例：能控标准形、能观测标准型与约当标准型实现；作业'
+    ]
+  },
+  {
+    id:'11', mod:5, week:6, day:'周一', ch:'第 5 章',
+    title:'李雅普诺夫稳定性相关概念', tags:['平衡态','稳定性','渐近稳定'], assess:'',
+    outline:[
+      '引言：稳定性是控制系统的首要问题',
+      '经典判稳方法的局限：只适用于线性定常系统',
+      '平衡态：平衡态的定义与线性系统的平衡态',
+      '李雅普诺夫稳定：ε–δ 定义与几何解释',
+      '渐近稳定、大范围渐近稳定与不稳定',
+      '线性定常系统状态稳定性与外部稳定性的关系'
+    ]
+  },
+  {
+    id:'12', mod:5, week:6, day:'周四', ch:'第 5 章',
+    title:'李雅普诺夫判稳第一法与第二法基础', tags:['一次近似','特征值','V 函数','二次型'], assess:'',
+    outline:[
+      '第一法（间接法）：一次近似与雅可比矩阵',
+      '特征值实部与稳定性的对应、临界情形的失效',
+      '第二法（直接法）的思路：能量函数与 V(x)',
+      '二次型及其矩阵表示 V(x)=x<sup>T</sup>Px',
+      '定号性：正定、正半定、负定、负半定、不定',
+      '塞尔维斯特准则：顺序主子式判号'
+    ]
+  },
+  {
+    id:'13', mod:5, week:7, day:'周一', ch:'第 5 章',
+    title:'李雅普诺夫第二法及其在线性系统中的应用', tags:['基本定理','李雅普诺夫方程','李雅普诺夫控制'], assess:'作业',
+    outline:[
+      '李氏稳定性基本定理：V 正定、V̇ 负定',
+      '渐近稳定判定定理一',
+      '渐近稳定判定定理二：V̇ 不恒为零',
+      '稳定判定定理与不稳定判定定理',
+      '线性系统：A<sup>T</sup>P+PA=−Q，Q 正定则 P 正定即渐近稳定',
+      '例：给定 Q 解李雅普诺夫方程；拓展：李雅普诺夫控制律设计'
+    ]
+  },
+  {
+    id:'14', mod:6, week:7, day:'周四', ch:'第 6 章',
+    title:'状态反馈、输出反馈与极点配置', tags:['状态反馈','Ackermann','性能指标'], assess:'测验',
+    outline:[
+      '状态反馈与输出反馈的结构差异与比较',
+      '状态反馈对特征多项式与极点的改变',
+      '极点配置定理：能控条件下可任意配置；输出反馈可配置范围有限',
+      '直接代入法确定状态反馈阵 K',
+      'Ackermann 公式与计算步骤',
+      '极点位置与动态性能：超调、调节时间',
+      '随堂测验：为一组期望极点设计反馈增益'
+    ]
+  },
+  {
+    id:'15', mod:6, week:8, day:'周一', ch:'第 6 章',
+    title:'系统镇定与解耦控制', tags:['镇定','解耦','串联补偿'], assess:'',
+    outline:[
+      '系统镇定的含义：把不稳定极点搬进左半平面',
+      '镇定与极点配置的关系、输出反馈镇定的限制',
+      '解耦控制的提法：一个输入只支配一个输出',
+      '解耦的定义：传递函数阵为非奇异对角阵',
+      '串联解耦：受控系统前串动态补偿器',
+      '状态反馈解耦：输入变换阵 F 与反馈阵 K'
+    ]
+  },
+  {
+    id:'16', mod:6, week:8, day:'周四', ch:'第 6 章',
+    title:'状态观测器与带观测器的状态反馈系统', tags:['全维观测器','降维观测器','分离特性'], assess:'测验·作业',
+    outline:[
+      '状态不可测时的观测器思路：用输出重构状态',
+      '全维观测器的结构与误差动态 ė=(A−LC)e',
+      '观测器存在与极点可配置的条件（对偶方法）',
+      '例：二阶系统全维观测器设计',
+      '降维观测器：利用可测输出降低维数',
+      '带观测器的状态反馈系统：结构与分离特性',
+      '结课：课程总结、随堂测验与作业布置'
+    ]
+  }
+];
+
+/* =========================================================
+   教学计划渲染
+   ========================================================= */
+const tabsEl = document.getElementById('tabs');
+const listEl = document.getElementById('lecList');
+const noteEl = document.getElementById('planNote');
+let activeMod = 0;
+
+const ALL = {id:0, name:'全部 16 次课', short:'全部'};
+const tabData = [ALL].concat(MODULES);
+
+tabsEl.innerHTML = tabData.map((m,i)=>
+  `<button class="tab${i===0?' active':''}" data-mod="${m.id}">${m.short}</button>`
+).join('');
+
+function badges(a){
+  if(!a) return '';
+  return a.split('·').map(x=>{
+    const cls = x === '测验' ? 'quiz' : (x === '作业' ? 'hw' : 'final');
+    return `<span class="badge ${cls}">${x}</span>`;
+  }).join('');
+}
+
+function renderList(modId){
+  const items = modId === 0 ? LECTURES : LECTURES.filter(l=>l.mod===modId);
+  let html = '';
+  let lastMod = null;
+  items.forEach(l=>{
+    const chNo = parseInt(String(l.ch).replace(/\D/g,''), 10) || 1;
+    if(l.mod !== lastMod){
+      const m = MODULES.find(m=>m.id===l.mod);
+      const count = LECTURES.filter(x=>x.mod===l.mod).length;
+      html += `<div class="module-label"><span>CH 0${l.mod}</span><span>${m.name.split('·')[1].trim()}</span><span style="margin-left:auto">${count} 次课 · ${count*2} 学时</span></div>`;
+      lastMod = l.mod;
+    }
+    html += `
+      <div class="lec-row">
+        <div class="lec-no">${l.id}</div>
+        <div class="lec-main">
+          <h4>${l.title}${badges(l.assess)}</h4>
+          <div class="en">第 ${l.week} 周 · ${l.day} ｜ ${l.ch}</div>
+          <div class="lec-tags">${l.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        </div>
+        <div class="lec-hours">2 学时</div>
+        <div class="lec-actions">
+          <button data-lec="${l.id}">目录</button>
+          <button data-note="${chNo}" data-lecid="${l.id}" title="第 ${chNo} 章讲义 PDF（N0${chNo}.pdf）">讲义</button>
+          <button class="primary" data-course="${chNo}" title="第 ${chNo} 章课件 PDF（C0${chNo}.pdf）">课件 C0${chNo}</button>
+        </div>
+      </div>`;
+  });
+  listEl.innerHTML = html;
+
+  const n = items.length;
+  if(modId===0){
+    noteEl.textContent = 'ALL CHAPTERS · 16 SESSIONS · 32 HOURS';
+  }else{
+    noteEl.textContent = `CH 0${modId} · ${n} SESSION${n>1?'S':''} · ${n*2} HOURS`;
+  }
+}
+
+tabsEl.addEventListener('click', e=>{
+  const btn = e.target.closest('.tab');
+  if(!btn) return;
+  tabsEl.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderList(Number(btn.dataset.mod));
+});
+renderList(0);
+
+/* =========================================================
+   讲义弹层
+   ========================================================= */
+const modal = document.getElementById('modal');
+const mNo = document.getElementById('mNo');
+const mTitle = document.getElementById('mTitle');
+const mEn = document.getElementById('mEn');
+const mOutline = document.getElementById('mOutline');
+const mPdf = document.getElementById('mPdf');
+let currentLec = null;
+
+function openLec(id){
+  const l = LECTURES.find(x=>x.id===id);
+  if(!l) return;
+  currentLec = l;
+  mNo.textContent = 'SESSION ' + l.id + ' / 16';
+  mTitle.textContent = l.title;
+  mEn.textContent = '第 ' + l.week + ' 周 · ' + l.day + ' ｜ ' + l.ch;
+  mOutline.innerHTML = l.outline.map((t,i)=>
+    `<li><i>${String(i+1).padStart(2,'0')}</i><span>${t}</span></li>`
+  ).join('');
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  modal.classList.remove('show');
+  document.body.style.overflow = '';
+}
+modal.addEventListener('click', e=>{
+  if(e.target.closest('[data-close]')) closeModal();
+});
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape') closeModal();
+});
+
+document.addEventListener('click', e=>{
+  const openBtn = e.target.closest('[data-lec]');
+  if(openBtn){ openLec(openBtn.dataset.lec); return; }
+  const cwBtn = e.target.closest('[data-course]');
+  if(cwBtn){ handleCoursePdf(cwBtn.dataset.course); return; }
+  const gdBtn = e.target.closest('[data-guide]');
+  if(gdBtn){ handleGuidePdf(gdBtn.dataset.guide); return; }
+  const noteBtn = e.target.closest('[data-note]');
+  if(noteBtn){ handleNotePdf(noteBtn.dataset.note, noteBtn.dataset.lecid); return; }
+});
+
+/* =========================================================
+   Toast 与 PDF 入口
+   ========================================================= */
+const toastEl = document.getElementById('toast');
+let toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toastEl.classList.remove('show'), 3600);
+}
+
+const PDF_BASE = 'assets/pdf/';
+
+/* 已上线的在线课件：平台托管地址，长期有效；未上线的回落到 assets/pdf/ 本地探测 */
+const PDF_HOST = {
+  'C01':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RRMobx8gioRmcwxLGxmc25M9nte',
+  'C02':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GU7Fbz5TeoAixWx2HTkcYdqxncc',
+  'C03':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MElJbqMOkobKnrxweB9c6RtbnIh',
+  'C04':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KrTTb45AMoz691xagvJc3EJcnKg',
+  'C05':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P0Veb9XIFoEKe3xTnwQcYD8QnMg',
+  'C06':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BSwpbvoNyol9pAxiovhc32ylnfe',
+  'LAB01':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Cv1JbaxmVoadjZxZrWNcSIpsnHh',
+  'LAB02':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fj6qbZUOpoQjp4x7dKecrrPmnSd',
+  'LAB03':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AzdlbvtB7oYweGxgLI8c1YV0nMh',
+  'LAB04':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A6YVbH7rZoxBSyxO1BjctVyFnCf',
+  'N01':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/F8HabfAFHoidWdx50P4cQOVFnNf',
+  'N02':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Dagsb5OMUotR0AxdhCpc0SNZnsh',
+  'N03':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G80Zbh8v4omvMJxFd1jcvo5dnPe',
+  'N04':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LNEoblhqHo9QiwxwkUbcHNp0n7T',
+  'N05':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LqwZbbGSvoj76hxtQkuc6kl4nug',
+  'N06':'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ScdkbgyIhoc05Ox6yFBc4KjfnDl'
+};
+
+async function probePdf(url){
+  try{
+    const res = await fetch(url, {method:'HEAD'});
+    return res.ok;
+  }catch(err){
+    return false;   /* 本地预览或文件未就绪 */
+  }
+}
+
+/* 统一入口：在线托管 → 本地 assets/pdf/ → 预留提示 */
+async function openPdf(name, missMsg, after){
+  const host = PDF_HOST[name];
+  if(host){ window.open(host, '_blank', 'noopener'); return; }
+  const url = PDF_BASE + name + '.pdf';
+  if(await probePdf(url)){ window.open(url, '_blank', 'noopener'); return; }
+  toast(missMsg);
+  if(after) after();
+}
+
+/* 课件：每章一份，C01.pdf … C06.pdf */
+async function handleCoursePdf(ch){
+  const name = 'C0' + ch;
+  await openPdf(name, '第 ' + ch + ' 章课件（' + name + '.pdf）暂未上传（文件放在 assets/pdf/ 即可自动生效）。');
+}
+
+/* 讲义：按章成册，N01.pdf … N06.pdf */
+async function handleNotePdf(ch, lecId){
+  const name = 'N0' + ch;
+  await openPdf(name, '第 ' + ch + ' 章讲义（' + name + '.pdf）暂未上传，可先查看本讲目录。',
+                function(){ if(lecId) openLec(lecId); });
+}
+
+/* 实验指导书：4 个实验各一册，LAB01.pdf … LAB04.pdf */
+async function handleGuidePdf(n){
+  const name = 'LAB' + n;
+  await openPdf(name, '实验 ' + Number(n) + ' 指导书（' + name + '.pdf）暂未上传（文件放在 assets/pdf/ 即可自动生效）。');
+}
+
+mPdf.addEventListener('click', ()=>{
+  if(currentLec) handleNotePdf(String(currentLec.ch).replace(/\D/g, ''), currentLec.id);
+});
+
+/* =========================================================
+   滚动：进度、导航态、锚点高亮
+   ========================================================= */
+const nav = document.getElementById('nav');
+const progress = document.getElementById('progress');
+function onScroll(){
+  const y = window.scrollY;
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = (h > 0 ? (y / h * 100) : 0) + '%';
+  nav.classList.toggle('scrolled', y > 80);
+  updateActive(y);
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+
+/* ---------- 移动端抽屉导航 ---------- */
+const navToggle = document.getElementById('navToggle');
+const navDrawer = document.getElementById('navDrawer');
+function setDrawer(open){
+  if(!navToggle || !navDrawer) return;
+  navDrawer.classList.toggle('open', open);
+  navToggle.classList.toggle('open', open);
+  navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  navToggle.setAttribute('aria-label', open ? '关闭章节导航' : '打开章节导航');
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+if(navToggle){
+  navToggle.addEventListener('click', ()=>setDrawer(!navDrawer.classList.contains('open')));
+  navDrawer.addEventListener('click', (e)=>{ if(e.target.closest('a')) setDrawer(false); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') setDrawer(false); });
+  window.addEventListener('resize', ()=>{ if(window.innerWidth > 900) setDrawer(false); });
+}
+
+/* ---------- 公告条 ---------- */
+const noticeEl = document.getElementById('notice');
+if(noticeEl){
+  const nx = noticeEl.querySelector('.notice-x');
+  if(sessionStorage.getItem('mct-notice') === 'off') noticeEl.style.display = 'none';
+  if(nx) nx.addEventListener('click', ()=>{
+    noticeEl.style.display = 'none';
+    try{ sessionStorage.setItem('mct-notice','off'); }catch(e){}
+  });
+}
+
+const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+const sections = navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function updateActive(y){
+  let idx = -1;
+  sections.forEach((s,i)=>{
+    if(s && s.offsetTop - 140 <= y) idx = i;
+  });
+  navLinks.forEach((a,i)=>a.classList.toggle('active', i === idx));
+}
+onScroll();
+
+/* =========================================================
+   滚动进入动画
+   ========================================================= */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.classList.add('in');
+      io.unobserve(en.target);
+    }
+  });
+}, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if(!('IntersectionObserver' in window)){
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+}
+
+/* =========================================================
+   FAQ 手风琴
+   ========================================================= */
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click', ()=>{
+    const item = q.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{
+      i.classList.remove('open');
+      const a = i.querySelector('.faq-a');
+      a.style.maxHeight = '0px';
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      const a = item.querySelector('.faq-a');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+});
+// 初始化第一项展开高度
+(function initFaq(){
+  const first = document.querySelector('.faq-item.open .faq-a');
+  if(first) first.style.maxHeight = first.scrollHeight + 'px';
+})();
+
+/* =========================================================
+   Hero 动效：相平面收敛轨迹
+   ========================================================= */
+(function heroAnim(){
+  const c = document.getElementById('heroCanvas');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  let w = 0, h = 0, dpr = 1;
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = c.clientWidth; h = c.clientHeight;
+    c.width = Math.floor(w * dpr);
+    c.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const trajs = [];
+  for(let i=0;i<10;i++){
+    trajs.push({
+      phase: i * 0.62,
+      turns: 3.4 + (i % 4) * 0.7,
+      speed: 0.10 + (i % 5) * 0.02,
+      scale: 0.92 - i * 0.045,
+      alpha: 0.10 + (i % 3) * 0.07
+    });
+  }
+
+  const t0 = performance.now();
+  function frame(now){
+    const t = (now - t0) / 1000;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w * 0.72;
+    const cy = h * 0.52;
+    const R = Math.min(w, h) * 0.62;
+
+    trajs.forEach(tr=>{
+      ctx.beginPath();
+      const N = 220;
+      for(let k=0;k<=N;k++){
+        const s = k / N;
+        const ang = tr.phase + s * tr.turns * Math.PI * 2 + t * tr.speed;
+        const r = R * tr.scale * (1 - s) * Math.exp(-0.55 * s);
+        const x = cx + Math.cos(ang) * r * 1.35;
+        const y = cy + Math.sin(ang) * r * 0.86;
+        if(k === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(127,166,255,' + tr.alpha.toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // 极点呼吸光点
+    const poles = [[0.72,0.52,-0.5],[0.72,0.52,0.5],[0.62,0.34],[0.80,0.70]];
+    poles.forEach((p,i)=>{
+      const pulse = 0.5 + 0.5 * Math.sin(t * 1.1 + i * 1.7);
+      const x = cx + (p[0]-0.72) * R * 1.6;
+      const y = cy + (p[1]-0.52) * R * 1.6;
+      ctx.beginPath();
+      ctx.arc(x, y, 1.6 + pulse * 1.6, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(226,180,92,' + (0.25 + pulse * 0.4).toFixed(3) + ')';
+      ctx.fill();
+    });
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* =========================================================
+   互动演示：六章各一个可拖动的实验
+   ========================================================= */
+(function demo(){
+  const $ = id => document.getElementById(id);
+  const MONO = '10px ui-monospace,Menlo,monospace';
+
+  function chart(cv, o){
+    if(!cv) return;
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if(!w || !h) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+
+    const pad = Object.assign({l:46,r:20,t:24,b:30}, o.pad||{});
+    const x0=o.x0, x1=o.x1, y0=o.y0, y1=o.y1;
+    const px = x => pad.l + (x-x0)/(x1-x0)*(w-pad.l-pad.r);
+    const py = y => h-pad.b - (y-y0)/(y1-y0)*(h-pad.t-pad.b);
+
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(255,255,255,.07)';
+    (o.xTicks||[]).forEach(v=>{ ctx.beginPath(); ctx.moveTo(px(v),py(y0)); ctx.lineTo(px(v),py(y1)); ctx.stroke(); });
+    (o.yTicks||[]).forEach(v=>{ ctx.beginPath(); ctx.moveTo(px(x0),py(v)); ctx.lineTo(px(x1),py(v)); ctx.stroke(); });
+
+    ctx.strokeStyle = 'rgba(255,255,255,.26)';
+    if(y0<0 && y1>0){ ctx.beginPath(); ctx.moveTo(px(x0),py(0)); ctx.lineTo(px(x1),py(0)); ctx.stroke(); }
+    if(x0<0 && x1>0){ ctx.beginPath(); ctx.moveTo(px(0),py(y0)); ctx.lineTo(px(0),py(y1)); ctx.stroke(); }
+
+    ctx.fillStyle = 'rgba(255,255,255,.38)';
+    ctx.font = MONO;
+    const neg = t => String(t).replace(/-/g, '\u2212');
+    const yBase = (y0<0 && y1>0) ? py(0)+13 : h-pad.b+13;
+    ctx.textAlign = 'center';
+    (o.xTicks||[]).forEach(v=>{
+      const tx = px(v), txt = neg(o.xFmt? o.xFmt(v) : v);
+      const tw = ctx.measureText(txt).width;
+      ctx.clearRect(tx-tw/2-4, yBase-9.5, tw+8, 13);
+      ctx.fillText(txt, tx, yBase);
+    });
+    ctx.textAlign = 'right';
+    (o.yTicks||[]).forEach(v=>{ ctx.fillText(neg(o.yFmt? o.yFmt(v) : v), px(x0)-7, py(v)+3.5); });
+    ctx.textAlign = 'left';
+
+    ctx.save();
+    ctx.beginPath(); ctx.rect(pad.l-1, pad.t-1, w-pad.l-pad.r+2, h-pad.t-pad.b+2); ctx.clip();
+    (o.series||[]).forEach(se=>{
+      if(!se.pts || se.pts.length<2) return;
+      if(se.fill){
+        const base = se.base!==undefined ? se.base : y0;
+        ctx.beginPath();
+        ctx.moveTo(px(se.pts[0][0]), py(base));
+        se.pts.forEach(pt=>ctx.lineTo(px(pt[0]),py(pt[1])));
+        ctx.lineTo(px(se.pts[se.pts.length-1][0]), py(base));
+        ctx.closePath(); ctx.fillStyle = se.fill; ctx.fill();
+      }
+      ctx.beginPath();
+      se.pts.forEach((pt,i)=>{ i? ctx.lineTo(px(pt[0]),py(pt[1])) : ctx.moveTo(px(pt[0]),py(pt[1])); });
+      ctx.strokeStyle = se.color || '#9CC0FF';
+      ctx.lineWidth = se.lw || 1.7;
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.setLineDash(se.dash || []);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    (o.marks||[]).forEach(m=>{
+      const X = px(m.x), Y = py(m.y);
+      if(m.kind==='text'){
+        ctx.fillStyle = m.labelColor || 'rgba(255,255,255,.5)';
+        ctx.font = MONO;
+        ctx.fillText(m.label, X+(m.dx||0), Y+(m.dy||0));
+        return;
+      }
+      if(m.kind==='cross'){
+        const d = m.r || 4.5;
+        ctx.strokeStyle = m.color || 'rgba(255,255,255,.45)';
+        ctx.lineWidth = m.lw || 1.4;
+        ctx.beginPath();
+        ctx.moveTo(X-d,Y-d); ctx.lineTo(X+d,Y+d);
+        ctx.moveTo(X+d,Y-d); ctx.lineTo(X-d,Y+d);
+        ctx.stroke();
+      } else if(m.kind==='open'){
+        ctx.beginPath(); ctx.arc(X,Y,m.r||4.2,0,Math.PI*2);
+        ctx.fillStyle = '#16294D'; ctx.fill();
+        ctx.strokeStyle = m.color || 'rgba(255,255,255,.5)';
+        ctx.lineWidth = 1.4; ctx.stroke();
+      } else {
+        if(m.halo){ ctx.beginPath(); ctx.arc(X,Y,(m.r||4)*2.4,0,Math.PI*2); ctx.fillStyle = m.halo; ctx.fill(); }
+        ctx.beginPath(); ctx.arc(X,Y,m.r||4,0,Math.PI*2);
+        ctx.fillStyle = m.color || '#B4CBFF'; ctx.fill();
+      }
+      if(m.label){
+        ctx.fillStyle = m.labelColor || 'rgba(255,255,255,.5)';
+        ctx.font = MONO;
+        ctx.fillText(m.label, X+(m.dx||8), Y+(m.dy||-8));
+      }
+    });
+    ctx.restore();
+
+    if(o.legend){
+      ctx.font = MONO;
+      let lx = pad.l + 10, ly = pad.t + 12;
+      o.legend.forEach(g=>{
+        ctx.strokeStyle = g.color; ctx.lineWidth = 1.8; ctx.setLineDash(g.dash||[]);
+        ctx.beginPath(); ctx.moveTo(lx,ly); ctx.lineTo(lx+16,ly); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(255,255,255,.5)';
+        ctx.fillText(g.t, lx+22, ly+3.5);
+        lx += 22 + ctx.measureText(g.t).width + 26;
+      });
+    }
+    if(o.xLabel){
+      ctx.fillStyle = 'rgba(255,255,255,.34)'; ctx.font = MONO; ctx.textAlign = 'right';
+      ctx.fillText(o.xLabel, w-pad.r, h-7); ctx.textAlign = 'left';
+    }
+  }
+
+  const f2 = v => { const x = Math.abs(v)<0.005?0:v; return (x<0?'':' ')+x.toFixed(2).replace('-','\u2212'); };
+  const f3 = v => { const x = Math.abs(v)<0.0005?0:v; return (x<0?'':' ')+x.toFixed(3); };
+
+  /* ---- CH.1 反馈：快与准的矛盾 ---- */
+  function render1(){
+    const K = +$('p1k').value, a = +$('p1a').value;
+    $('p1kV').textContent = K.toFixed(1);
+    $('p1aV').textContent = a.toFixed(1);
+    const tau = 1/a, tc = 1/(a*(1+K)), yss = K/(1+K);
+    const T = 8, N = 320, ol = [], cl = [];
+    for(let i=0;i<=N;i++){
+      const t = T*i/N;
+      ol.push([t, 1-Math.exp(-a*t)]);
+      cl.push([t, yss*(1-Math.exp(-a*(1+K)*t))]);
+    }
+    chart($('c1a'), {
+      x0:0, x1:T, y0:0, y1:1.12,
+      xTicks:[2,4,6], yTicks:[0,0.5,1],
+      xFmt:v=>v.toFixed(0), yFmt:v=>v.toFixed(1),
+      series:[
+        {pts:ol, color:'rgba(255,255,255,.34)', lw:1.5, dash:[5,5]},
+        {pts:cl, color:'#9CC0FF', lw:2}
+      ],
+      legend:[{t:'开环 u = r', color:'rgba(255,255,255,.34)', dash:[5,5]},{t:'闭环 u = K(r − x)', color:'#9CC0FF'}],
+      xLabel:'t / s'
+    });
+    $('c1m').textContent =
+      '闭环方程\n' +
+      'ẋ = ' + f2(-a*(1+K)).trim() + '·x + ' + f2(a*K).trim() + '·r\n' +
+      'τ_c = 1/[a(1+K)] = ' + tc.toFixed(2) + ' s';
+    $('c1t').textContent = tc.toFixed(2) + ' s';
+    $('c1sen').textContent = (1/(1+K)).toFixed(3);
+    $('c1yss').textContent = yss.toFixed(3);
+    const v = $('c1v');
+    if(K < 0.05){
+      v.className = 'verdict bad';
+      v.textContent = 'K = 0：闭环退化成开环，响应慢、但稳态无差——什么都没有换到。';
+    } else {
+      v.className = 'verdict';
+      v.textContent = 'K = ' + K.toFixed(1) + '：响应快了 ' + (1+K).toFixed(1) + ' 倍，稳态误差 ' + (100/(1+K)).toFixed(1) + '%。比例反馈就是拿"准"换"快"。';
+    }
+    $('p1m1').innerHTML = tau.toFixed(2) + '<i>s</i>';
+    $('p1m2').innerHTML = tc.toFixed(2) + '<i>s</i>';
+    $('p1m3').innerHTML = (4*tc).toFixed(2) + '<i>s</i>';
+    $('p1m4').innerHTML = (1+K).toFixed(1) + '<i>×</i>';
+  }
+
+  /* ---- CH.2 传递函数 → 能控标准型 ---- */
+  function render2(){
+    const wn = +$('p2w').value, z = +$('p2z').value;
+    $('p2wV').textContent = wn.toFixed(1);
+    $('p2zV').textContent = z.toFixed(2);
+
+    const re = -z*wn, complex = z < 1 - 1e-9;
+    const im = complex ? wn*Math.sqrt(1-z*z) : 0;
+    const marks = [];
+    if(complex){
+      marks.push({x:re, y:im, halo:'rgba(127,166,255,.26)'});
+      marks.push({x:re, y:-im, halo:'rgba(127,166,255,.26)'});
+    } else {
+      const r = wn*Math.sqrt(Math.max(z*z-1,0));
+      marks.push({x:re+r, y:0, halo:'rgba(127,166,255,.26)'});
+      marks.push({x:re-r, y:0, halo:'rgba(127,166,255,.26)'});
+    }
+    const series = [{pts:[[0,0],[re, im||0.001]], color:'rgba(226,180,92,.7)', lw:1.1, dash:[4,4]}];
+    if(complex) series.push({pts:[[0,0],[re,-im]], color:'rgba(226,180,92,.7)', lw:1.1, dash:[4,4]});
+    if(complex) series.push({pts:[[re,-im],[re,im]], color:'rgba(122,163,255,.45)', lw:1, dash:[2,4]});
+    let betaMark = null;
+    if(complex && Math.abs(re) > 1e-6){
+      const R = Math.hypot(re, im);
+      const a0 = Math.PI, a1 = Math.atan2(im, re);
+      const arc = [];
+      for(let k=0;k<=16;k++){
+        const ang = a0 + (a1-a0)*k/16;
+        arc.push([0.95*Math.cos(ang), 0.95*Math.sin(ang)]);
+      }
+      series.push({pts:arc, color:'rgba(226,180,92,.55)', lw:1});
+      const am = (a0+a1)/2;
+      betaMark = {x:1.18*Math.cos(am), y:1.18*Math.sin(am), kind:'text', label:'β', labelColor:'rgba(226,180,92,.85)', dx:-9, dy:2};
+    }
+    chart($('c2a'), {
+      x0:-5.2, x1:1.2, y0:-3.3, y1:3.3,
+      xTicks:[-5,-4,-3,-2,-1,0,1], yTicks:[-2,0,2],
+      xFmt:v=>v.toFixed(0), yFmt:v=>v.toFixed(0),
+      series, marks: betaMark ? marks.concat([betaMark]) : marks,
+      legend:[{t:'−ζωₙ ± jωₙ√(1−ζ²)', color:'#B4CBFF'}],
+      xLabel:'Re'
+    });
+
+    let x1=0, x2=0, ymax=-9, tmax=0;
+    const T=12, dt=0.006, pts=[];
+    const f=(a,b)=>[b, -wn*wn*a - 2*z*wn*b + wn*wn];
+    for(let t=0;t<=T;t+=dt){
+      pts.push([t,x1]);
+      if(x1>ymax){ ymax=x1; tmax=t; }
+      const q1=f(x1,x2);
+      const q2=f(x1+dt/2*q1[0], x2+dt/2*q1[1]);
+      const q3=f(x1+dt/2*q2[0], x2+dt/2*q2[1]);
+      const q4=f(x1+dt*q3[0], x2+dt*q3[1]);
+      x1 += dt/6*(q1[0]+2*q2[0]+2*q3[0]+q4[0]);
+      x2 += dt/6*(q1[1]+2*q2[1]+2*q3[1]+q4[1]);
+    }
+    chart($('c2b'), {
+      x0:0, x1:T, y0:-0.3, y1:2.25,
+      xTicks:[3,6,9], yTicks:[0,1,2],
+      xFmt:v=>v.toFixed(0), yFmt:v=>v.toFixed(1),
+      series:[
+        {pts:[[0,1],[T,1]], color:'rgba(255,255,255,.20)', lw:1, dash:[3,4]},
+        {pts, color:'#9CC0FF', lw:1.9, fill:'rgba(122,163,255,.06)'}
+      ],
+      xLabel:'t / s'
+    });
+
+    const os = Math.max(0, (ymax-1)*100);
+    $('p2m1').innerHTML = (z<1 ? os.toFixed(1) : '0.0') + '<i>%</i>';
+    $('p2m2').innerHTML = (z<1 ? tmax.toFixed(2) : '—') + '<i>s</i>';
+    $('p2m3').textContent = z.toFixed(2);
+    $('p2m4').textContent = re.toFixed(2);
+  }
+
+  /* ---- CH.3 自由响应与模态 ---- */
+  function render3(){
+    const l1 = +$('p3l1').value, l2 = +$('p3l2').value;
+    $('p3l1V').textContent = l1.toFixed(2);
+    $('p3l2V').textContent = l2.toFixed(2);
+
+    const T=8, N=260, s1=[], s2=[];
+    let hi=-9, lo=0;
+    for(let i=0;i<=N;i++){
+      const t=T*i/N;
+      const a=Math.exp(l1*t), b=Math.exp(l2*t);
+      s1.push([t,a]); s2.push([t,b]);
+      hi=Math.max(hi,a,b); lo=Math.min(lo,a,b);
+    }
+    const top = Math.min(hi*1.1, Math.max(1.15, hi*1.1));
+    chart($('c3a'), {
+      x0:0, x1:T, y0:Math.min(lo-0.1,-0.1), y1:top,
+      xTicks:[2,4,6], yTicks: top<=1.35 ? [0,1] : [0, top/2, top],
+      xFmt:v=>v.toFixed(0), yFmt:v=>v.toFixed(1),
+      series:[
+        {pts:s1, color:'#9CC0FF', lw:1.9},
+        {pts:s2, color:'#6FE0FF', lw:1.6, dash:[6,4]}
+      ],
+      legend:[{t:'x₁ = e^(λ₁t)', color:'#9CC0FF'},{t:'x₂ = e^(λ₂t)', color:'#6FE0FF', dash:[6,4]}],
+      xLabel:'t / s'
+    });
+
+    const v1=Math.exp(2*l1), v2=Math.exp(2*l2);
+    $('c3m').textContent =
+      'Φ(t) = e^At\n' +
+      '     = [ e^(' + l1.toFixed(2) + 't)     0    ]\n' +
+      '       [    0      e^(' + l2.toFixed(2) + 't) ]';
+    $('c3x1').textContent = v1.toFixed(3);
+    $('c3x2').textContent = v2.toFixed(3);
+    $('c3ev').textContent = l1.toFixed(2) + ' , ' + l2.toFixed(2);
+
+    const m = Math.max(l1,l2);
+    const v = $('c3v');
+    if(m > 1e-9){
+      v.className='verdict bad';
+      v.textContent = '有模态 λ = ' + m.toFixed(2) + ' > 0，曲线指数上扬——系统不稳定，x(t) 不会收敛。';
+    } else if(Math.abs(m) < 1e-9){
+      v.className='verdict bad';
+      v.textContent = 'λ = 0，这一路模态停在初值上不衰减——临界情形，工程上不算稳定。';
+    } else {
+      v.className='verdict ok';
+      v.textContent = '两个模态都在左半平面，x(t) → 0；收尾速度由 |λ| 小的那个决定（主导极点 λ = ' + m.toFixed(2) + '）。';
+    }
+    $('p3m1').textContent = l1.toFixed(2);
+    $('p3m2').textContent = l2.toFixed(2);
+    $('p3m3').innerHTML = (Math.abs(l1)<=Math.abs(l2) ? 'λ<sub>1</sub>' : 'λ<sub>2</sub>') + ' 主导';
+    $('p3m4').innerHTML = (m<-1e-9 ? (3.912/Math.abs(m)).toFixed(2) : '∞') + '<i>s</i>';
+  }
+
+  /* ---- CH.4 能控性判据 ---- */
+  function render4(){
+    const b1 = +$('p4b1').value, b2 = +$('p4b2').value;
+    $('p4b1V').textContent = b1.toFixed(2);
+    $('p4b2V').textContent = b2.toFixed(2);
+
+    const det = -(2*b1+b2)*(b1+b2);
+    const nb = Math.hypot(b1,b2);
+    const rank = Math.abs(det)>1e-4 ? 2 : (nb>1e-3 ? 1 : 0);
+    const singular = Math.abs(det) < 1e-3;
+
+    const L = 1.6;
+    chart($('c4a'), {
+      x0:-1.15, x1:1.15, y0:-1.15, y1:1.15,
+      xTicks:[-1,-0.5,0,0.5,1], yTicks:[-1,0,1],
+      xFmt:v=>v.toFixed(1), yFmt:v=>v.toFixed(1),
+      series:[
+        {pts:[[-L,L],[L,-L]], color:'rgba(255,255,255,.30)', lw:1.2, dash:[5,4]},
+        {pts:[[-L,2*L],[L/2,-L]], color:'rgba(226,180,92,.45)', lw:1.2, dash:[5,4]}
+      ],
+      marks:[{
+        x:b1, y:b2, r:5,
+        color: singular ? '#E2B45C' : '#B4CBFF',
+        halo: singular ? 'rgba(226,180,92,.28)' : 'rgba(127,166,255,.28)',
+        label: 'B', dx:9, dy:-9,
+        labelColor: singular ? 'rgba(226,180,92,.9)' : 'rgba(255,255,255,.6)'
+      }],
+      legend:[{t:'b₂ = −b₁', color:'rgba(255,255,255,.30)', dash:[5,4]},{t:'b₂ = −2b₁', color:'rgba(226,180,92,.6)', dash:[5,4]}],
+      xLabel:'b₁'
+    });
+
+    $('c4m').textContent =
+      'A = [ 0  1 ; \u22122  \u22123 ]   B = [ ' + b1.toFixed(2) + '  ' + b2.toFixed(2) + ' ]T\n\n' +
+      'Qc = [ ' + f2(b1) + '  ' + f2(b2) + ' ]\n' +
+      '     [ ' + f2(b2) + '  ' + f2(-2*b1-3*b2) + ' ]';
+    $('c4det').textContent = det.toFixed(4);
+    $('c4rank').textContent = String(rank);
+    $('c4mode').textContent = rank===2 ? '2 / 2' : (rank===1 ? '1 / 2' : '0 / 2');
+
+    // 与最近特征向量的夹角
+    let ang = 0;
+    if(nb>1e-6){
+      const dirs=[[1,-1],[1,-2]].map(v=>{
+        const nv=Math.hypot(v[0],v[1]);
+        return Math.abs((b1*v[0]+b2*v[1])/(nb*nv));
+      });
+      ang = Math.acos(Math.min(1, Math.max(...dirs))) * 180/Math.PI;
+    }
+    $('p4m1').textContent = det.toFixed(3);
+    $('p4m2').textContent = String(rank);
+    $('p4m3').innerHTML = rank===2 ? '完全能控' : (rank===1 ? '不能控' : '零输入');
+    $('p4m4').innerHTML = nb<1e-6 ? '—' : ang.toFixed(1) + '<i>°</i>';
+
+    const v = $('c4v');
+    if(rank===2){
+      v.className='verdict ok';
+      v.textContent='rank Qc = 2，B 与两条特征向量都不平行（夹角 ' + ang.toFixed(1) + '°）——两个模态都推得动，系统完全能控。';
+    } else if(rank===1){
+      v.className='verdict bad';
+      v.textContent='det Qc = 0，rank 掉到 1：B 正好落在某条特征向量上，那一维模态怎么给输入都动不了——系统不能控。';
+    } else {
+      v.className='verdict bad';
+      v.textContent='B = 0，没有任何输入通道，自然谈不上能控。';
+    }
+  }
+
+  /* ---- CH.5 李雅普诺夫方程 ---- */
+  function render5(){
+    const a21 = +$('p5a21').value, a22 = +$('p5a22').value;
+    $('p5a21V').textContent = a21.toFixed(1);
+    $('p5a22V').textContent = a22.toFixed(1);
+
+    // A^T P + P A = -I ，未知 [p, q, r]
+    const M = [
+      [0, 2*a21, 0, -1],
+      [1, a22, a21, 0],
+      [0, 2, 2*a22, -1]
+    ];
+    let sol = null;
+    // 高斯消元
+    const m = M.map(r=>r.slice());
+    let ok = true;
+    for(let c=0;c<3;c++){
+      let piv=c;
+      for(let r=c+1;r<3;r++) if(Math.abs(m[r][c])>Math.abs(m[piv][c])) piv=r;
+      if(Math.abs(m[piv][c]) < 1e-9){ ok=false; break; }
+      [m[c],m[piv]] = [m[piv],m[c]];
+      for(let r=0;r<3;r++){
+        if(r===c) continue;
+        const k = m[r][c]/m[c][c];
+        for(let j=c;j<4;j++) m[r][j] -= k*m[c][j];
+      }
+    }
+    if(ok) sol = [m[0][3]/m[0][0], m[1][3]/m[1][1], m[2][3]/m[2][2]];
+    const p = sol? sol[0]:0, q = sol? sol[1]:0, r = sol? sol[2]:0;
+    const posdef = !!sol && p>1e-9 && (p*r-q*q)>1e-9;
+
+    $('c5m').textContent =
+      'A = [  0.00   1.00 ]\n' +
+      '    [ ' + f2(a21) + '  ' + f2(a22) + ' ]\n\n' +
+      (sol
+        ? 'P = [ ' + f2(p) + '  ' + f2(q) + ' ]\n' +
+          '    [ ' + f2(q) + '  ' + f2(r) + ' ]'
+        : 'P 无解（方程奇异，det A = 0）');
+
+    // 相平面轨迹簇
+    const paths = [];
+    for(let k=0;k<8;k++){
+      const th = k*Math.PI/4 + Math.PI/8;
+      let x = 1.7*Math.cos(th), y = 1.7*Math.sin(th);
+      const pts = [[x,y]];
+      const T=6, dt=0.02;
+      const f = (X)=>[X[1], a21*X[0]+a22*X[1]];
+      for(let t=0;t<T;t+=dt){
+        const q1=f([x,y]);
+        const q2=f([x+dt/2*q1[0], y+dt/2*q1[1]]);
+        const q3=f([x+dt/2*q2[0], y+dt/2*q2[1]]);
+        const q4=f([x+dt*q3[0], y+dt*q3[1]]);
+        x += dt/6*(q1[0]+2*q2[0]+2*q3[0]+q4[0]);
+        y += dt/6*(q1[1]+2*q2[1]+2*q3[1]+q4[1]);
+        if(Math.abs(x)>7 || Math.abs(y)>7){ pts.push([x,y]); break; }
+        pts.push([x,y]);
+      }
+      paths.push({pts, color:'rgba(122,163,255,.5)', lw:1.2});
+    }
+    const ells = [];
+    if(posdef && Math.abs(p*r-q*q) > 1e-9){
+      const trp = p+r, detp = p*r-q*q;
+      const sp = Math.sqrt(Math.max(trp*trp/4-detp, 0));
+      const l1p = trp/2+sp, l2p = trp/2-sp;
+      const ang = 0.5*Math.atan2(2*q, p-r);
+      [0.9, 2.6, 5.4].forEach(cv=>{
+        const r1 = Math.sqrt(cv/Math.max(l1p,1e-6)), r2 = Math.sqrt(cv/Math.max(l2p,1e-6));
+        const ep = [];
+        for(let k=0;k<=72;k++){
+          const th = 2*Math.PI*k/72;
+          const u = r1*Math.cos(th), vv = r2*Math.sin(th);
+          ep.push([u*Math.cos(ang)-vv*Math.sin(ang), u*Math.sin(ang)+vv*Math.cos(ang)]);
+        }
+        ells.push({pts:ep, color:'rgba(111,224,255,.42)', lw:1.1, dash:[4,4]});
+      });
+    }
+    chart($('c5a'), {
+      x0:-4, x1:4, y0:-4, y1:4,
+      xTicks:[-4,-2,0,2,4], yTicks:[-4,-2,0,2,4],
+      xFmt:v=>v.toFixed(0), yFmt:v=>v.toFixed(0),
+      series: ells.concat(paths),
+      marks:[{x:0,y:0,r:3,color:'rgba(255,255,255,.5)'}],
+      legend: ells.length ? [{t:'轨迹', color:'rgba(122,163,255,.5)'},{t:'V(x) = 常数', color:'rgba(111,224,255,.5)'}] : null,
+      xLabel:'x₁'
+    });
+
+    const tr = a22, dt2 = -a21;
+    const disc = tr*tr + 4*a21;
+    let evTxt;
+    if(disc < -1e-9){
+      const w = Math.sqrt(-disc)/2;
+      evTxt = (tr/2).toFixed(2) + ' ± j' + w.toFixed(2);
+    } else {
+      const s = Math.sqrt(Math.max(disc,0));
+      evTxt = ((tr+s)/2).toFixed(2) + ' , ' + ((tr-s)/2).toFixed(2);
+    }
+    $('c5tr').textContent = tr.toFixed(2) + ' / ' + dt2.toFixed(2);
+    $('c5ev').textContent = evTxt;
+    $('c5min').textContent = sol ? (p.toFixed(2) + ' , ' + (p*r-q*q).toFixed(2)) : '—';
+
+    const v = $('c5v');
+    if(!sol){
+      v.className='verdict bad';
+      v.textContent='方程奇异，解不出有限的正定 P——A 有零或正的特征值，系统不渐近稳定。';
+    } else if(posdef){
+      v.className='verdict ok';
+      v.textContent='P 正定（p = ' + p.toFixed(2) + ' > 0，pr − q² = ' + (p*r-q*q).toFixed(2) + ' > 0）⇒ A 渐近稳定，与相轨迹收敛一致。';
+    } else {
+      v.className='verdict bad';
+      v.textContent='P 不正定（pr − q² = ' + (p*r-q*q).toFixed(2) + '）⇒ 找不到正定解，A 不是渐近稳定——相轨迹随之发散或绕圈。';
+    }
+    $('p5m1').textContent = tr.toFixed(2);
+    $('p5m2').textContent = dt2.toFixed(2);
+    $('p5m3').innerHTML = posdef ? '是' : '否';
+    $('p5m4').innerHTML = posdef ? '渐近稳定' : '不稳定';
+  }
+
+
+  /* ---- 例 2.2 质量—弹簧—阻尼 ---- */
+  function render22(){
+    const m = +$('p22m').value, k = +$('p22k').value, c = +$('p22c').value;
+    $('p22mV').textContent = m.toFixed(1);
+    $('p22kV').textContent = k.toFixed(1);
+    $('p22cV').textContent = c.toFixed(1);
+    const wn = Math.sqrt(k/m), z = c/(2*Math.sqrt(k*m));
+    const ss = 1/k;
+    const T = Math.min(20, Math.max(8, 9/Math.max(z*wn, 0.12)));
+    const dt = 0.004, pts = [];
+    let x1 = 0, x2 = 0, ymax = -9, tlast = 0;
+    const f = (a,b)=>[b, (1 - c*b - k*a)/m];
+    for(let t=0;t<=T;t+=dt){
+      pts.push([t, x1]);
+      if(x1 > ymax) ymax = x1;
+      if(Math.abs(x1 - ss) > 0.02*ss) tlast = t;
+      const q1 = f(x1,x2);
+      const q2 = f(x1+dt/2*q1[0], x2+dt/2*q1[1]);
+      const q3 = f(x1+dt/2*q2[0], x2+dt/2*q2[1]);
+      const q4 = f(x1+dt*q3[0], x2+dt*q3[1]);
+      x1 += dt/6*(q1[0]+2*q2[0]+2*q3[0]+q4[0]);
+      x2 += dt/6*(q1[1]+2*q2[1]+2*q3[1]+q4[1]);
+    }
+    chart($('c22a'), {
+      x0:0, x1:T, y0:Math.min(0, -0.1*ss), y1:Math.max(ymax*1.08, ss*1.4),
+      xTicks:[T*0.25, T*0.5, T*0.75].map(v=>+v.toFixed(1)), yTicks:[0, ss],
+      xFmt:v=>v.toFixed(0), yFmt:v=>v.toFixed(2),
+      series:[{pts, color:'#9CC0FF', lw:1.9}],
+      marks:[{x:0,y:ss,kind:'text',label:'F/k',labelColor:'rgba(255,255,255,.35)',dx:6,dy:-6}],
+      xLabel:'t / s'
+    });
+    $('c22m').textContent =
+      'A = [ ' + f2(0) + '   ' + f2(1) + ' ]\n' +
+      '    [ ' + f2(-k/m) + '  ' + f2(-c/m) + ' ]\n' +
+      'B = [ 0.00 ; ' + f2(1/m).trim() + ' ]T     C = [ 1.00  0.00 ]';
+    $('c22w').textContent = wn.toFixed(3) + ' rad/s';
+    $('c22z').textContent = z.toFixed(3);
+    $('c22ss').textContent = ss.toFixed(3) + ' m';
+    const os = Math.max(0, (ymax - ss)/ss*100);
+    $('p22m1').textContent = wn.toFixed(2);
+    $('p22m2').textContent = z.toFixed(2);
+    $('p22m3').innerHTML = (z < 1 ? os.toFixed(1) : '0.0') + '<i>%</i>';
+    $('p22m4').innerHTML = (tlast >= T-2*dt ? '&gt;'+T.toFixed(0) : tlast.toFixed(2)) + '<i>s</i>';
+    const v = $('c22v');
+    if(z < 0.02){
+      v.className = 'verdict bad';
+      v.textContent = 'c = 0：无阻尼，A 的特征值 ±jωn 落在虚轴上，位移等幅振荡永不停止。';
+    } else if(z < 0.99){
+      v.className = 'verdict';
+      v.textContent = 'ζ = ' + z.toFixed(2) + ' < 1：欠阻尼，超调 ' + os.toFixed(1) + '%，衰减包络 e^(−ζωnt)。';
+    } else if(z < 1.01){
+      v.className = 'verdict ok';
+      v.textContent = 'ζ = 1：临界阻尼，两特征值在 −ωn 处重根，无超调且最快收敛。';
+    } else {
+      v.className = 'verdict ok';
+      v.textContent = 'ζ = ' + z.toFixed(2) + ' > 1：过阻尼，两个相异负实根，响应平缓、无超调。';
+    }
+  }
+
+  /* ---- 例 2.3 相似变换 ---- */
+  let simPoles = [];
+  function render23(){
+    const a1 = +$('p23a1').value, a2 = +$('p23a2').value;
+    $('p23a1V').textContent = a1.toFixed(1);
+    $('p23a2V').textContent = a2.toFixed(1);
+    const disc = a2*a2 - 4*a1;
+    let pts = [], typ, evTxt;
+    if(disc > 1e-6){
+      const r = Math.sqrt(disc);
+      pts = [{re:(-a2+r)/2, im:0}, {re:(-a2-r)/2, im:0}];
+      typ = 'distinct';
+      evTxt = pts[0].re.toFixed(2) + ' , ' + pts[1].re.toFixed(2);
+    } else if(disc < -1e-6){
+      const im = Math.sqrt(-disc)/2;
+      pts = [{re:-a2/2, im}, {re:-a2/2, im:-im}];
+      typ = 'complex';
+      evTxt = (-a2/2).toFixed(2) + ' ± j' + im.toFixed(2);
+    } else {
+      pts = [{re:-a2/2, im:0}, {re:-a2/2, im:0}];
+      typ = 'repeat';
+      evTxt = (-a2/2).toFixed(2) + ' (重根)';
+    }
+    simPoles = pts;
+    const marks = pts.map(p=>({x:p.re, y:p.im, halo:'rgba(127,166,255,.26)', r:4.2}));
+    chart($('c23a'), {
+      x0:-5.4, x1:1.2, y0:-2.6, y1:2.6,
+      xTicks:[-5,-4,-3,-2,-1,0,1], yTicks:[-2,0,2],
+      xFmt:v=>v.toFixed(0), yFmt:v=>v.toFixed(0),
+      series:[], marks,
+      legend:[{t:'λ₁ , λ₂', color:'#B4CBFF'}],
+      xLabel:'Re'
+    });
+    $('c23m').textContent =
+      'A  = [ ' + f2(0) + '   ' + f2(1) + ' ]\n' +
+      '     [ ' + f2(-a1) + '  ' + f2(-a2) + ' ]\n\n' +
+      (typ === 'repeat'
+        ? 'T^-1 A T = [ λ  1 ]   ← 约当型\n          [ 0  λ ]'
+        : 'T^-1 A T = [ ' + f2(pts[0].re) + '    0.00 ]\n' +
+          '          [  0.00   ' + f2(pts[1].re) + ' ]');
+    $('c23ev').textContent = evTxt;
+    $('c23d').textContent = disc.toFixed(2);
+    $('c23ok').textContent = typ === 'repeat' ? '不能（T 退化）' : (typ === 'complex' ? '能（复坐标）' : '能');
+    $('p23m1').textContent = pts[0].re.toFixed(2) + (pts[0].im ? '±j'+pts[0].im.toFixed(2) : '');
+    $('p23m2').textContent = pts[1].re.toFixed(2) + (pts[1].im ? '∓j'+Math.abs(pts[1].im).toFixed(2) : '');
+    $('p23m3').innerHTML = typ==='repeat' ? '唯一' : '[1 λ]<sup>T</sup>';
+    const stable = pts.every(p=>p.re < -1e-9);
+    $('p23m4').innerHTML = stable ? '渐近稳定' : (pts.some(p=>p.re>1e-9) ? '不稳定' : '临界');
+    const v = $('c23v');
+    if(typ === 'repeat'){
+      v.className = 'verdict bad';
+      v.textContent = 'a₂² = 4a₁：重根，特征向量只剩一个，T 不可逆，只能化成约当型。';
+    } else if(typ === 'complex'){
+      v.className = 'verdict';
+      v.textContent = 'a₂² < 4a₁：共轭复根，T 是复阵——实坐标下 A 化成一个 2×2 旋转块，对应振荡。';
+    } else {
+      v.className = 'verdict ok';
+      v.textContent = '相异实根：T = [v₁ v₂] 可逆，A 被拆成两个互不干扰的一阶模态——这就是对角化的意义。';
+    }
+  }
+
+  /* ---- 例 3.2 零输入 + 零状态 ---- */
+  function render32(){
+    const x0 = +$('p32x0').value, r = +$('p32r').value;
+    $('p32x0V').textContent = x0.toFixed(2);
+    $('p32rV').textContent = r.toFixed(1);
+    const T = 6, dt = 0.004;
+    const zi = [], zs = [], tot = [];
+    let a1 = x0, a2 = 0, b1 = 0, b2 = 0;
+    const f = (p,q,uu)=>[q, -2*p - 3*q + uu];
+    for(let t=0;t<=T;t+=dt){
+      zi.push([t, a1, a2]); zs.push([t, b1, b2]); tot.push([t, a1+b1, a2+b2]);
+      const q1 = f(a1,a2,0);
+      const q2 = f(a1+dt/2*q1[0], a2+dt/2*q1[1], 0);
+      const q3 = f(a1+dt/2*q2[0], a2+dt/2*q2[1], 0);
+      const q4 = f(a1+dt*q3[0], a2+dt*q3[1], 0);
+      a1 += dt/6*(q1[0]+2*q2[0]+2*q3[0]+q4[0]);
+      a2 += dt/6*(q1[1]+2*q2[1]+2*q3[1]+q4[1]);
+      const p1 = f(b1,b2,r);
+      const p2 = f(b1+dt/2*p1[0], b2+dt/2*p1[1], r);
+      const p3 = f(b1+dt/2*p2[0], b2+dt/2*p2[1], r);
+      const p4 = f(b1+dt*p3[0], b2+dt*p3[1], r);
+      b1 += dt/6*(p1[0]+2*p2[0]+2*p3[0]+p4[0]);
+      b2 += dt/6*(p1[1]+2*p2[1]+2*p3[1]+p4[1]);
+    }
+    let lo = 0, hi = 0.2;
+    [zi,zs,tot].forEach(arr=>arr.forEach(p=>{ lo=Math.min(lo,p[1]); hi=Math.max(hi,p[1]); }));
+    chart($('c32a'), {
+      x0:0, x1:T, y0:lo-(hi-lo)*0.12-0.05, y1:hi+(hi-lo)*0.14+0.05,
+      xTicks:[2,4], yTicks:[0, +( (hi/2).toFixed(2) ), +hi.toFixed(2)],
+      xFmt:v=>v.toFixed(0), yFmt:v=>v.toFixed(2),
+      series:[
+        {pts:zi, color:'rgba(255,255,255,.42)', lw:1.4, dash:[5,4]},
+        {pts:zs, color:'#6FE0FF', lw:1.4, dash:[3,3]},
+        {pts:tot, color:'#9CC0FF', lw:2.1}
+      ],
+      legend:[{t:'零输入', color:'rgba(255,255,255,.42)', dash:[5,4]},{t:'零状态', color:'#6FE0FF', dash:[3,3]},{t:'全响应', color:'#9CC0FF'}],
+      xLabel:'t / s'
+    });
+    const i1 = Math.round(1/dt);
+    $('c32m').textContent =
+      'x0 = [ ' + f2(x0) + '   0.00 ]T\n' +
+      'u  = ' + f2(r).trim() + '\n\n' +
+      'x(∞) = -A^-1 B u = [ ' + f2(r/2) + '   0.00 ]';
+    $('c32x1').textContent = tot[i1][1].toFixed(3);
+    $('c32x2').textContent = tot[i1][2].toFixed(3);
+    $('c32ss').textContent = '[' + (r/2).toFixed(2) + ' , 0.00]';
+    $('p32m1').textContent = (r/2).toFixed(2);
+    $('p32m2').textContent = '0.00';
+    $('p32m3').textContent = zi[i1][1].toFixed(3);
+    $('p32m4').textContent = zs[i1][1].toFixed(3);
+    const v = $('c32v');
+    v.className = 'verdict';
+    v.textContent = 'x1(1 s) = ' + zi[i1][1].toFixed(3) + ' + ' + zs[i1][1].toFixed(3) + ' = ' + tot[i1][1].toFixed(3) + '，两项相加正好落在蓝线上。';
+  }
+
+  /* ---- 例 4.2 能观性对偶 ---- */
+  function render42(){
+    const c1 = +$('p42c1').value, c2 = +$('p42c2').value;
+    $('p42c1V').textContent = c1.toFixed(2);
+    $('p42c2V').textContent = c2.toFixed(2);
+    const det = -(2*c1+c2)*(c1+c2);
+    const nc = Math.hypot(c1,c2);
+    const rank = Math.abs(det)>1e-4 ? 2 : (nc>1e-3 ? 1 : 0);
+    const singular = Math.abs(det) < 1e-3;
+    const L = 1.6;
+    chart($('c42a'), {
+      x0:-1.15, x1:1.15, y0:-1.15, y1:1.15,
+      xTicks:[-1,-0.5,0,0.5,1], yTicks:[-1,0,1],
+      xFmt:v=>v.toFixed(1), yFmt:v=>v.toFixed(1),
+      series:[
+        {pts:[[-L,L],[L,-L]], color:'rgba(255,255,255,.30)', lw:1.2, dash:[5,4]},
+        {pts:[[-L,2*L],[L/2,-L]], color:'rgba(226,180,92,.45)', lw:1.2, dash:[5,4]}
+      ],
+      marks:[{
+        x:c1, y:c2, r:5,
+        color: singular ? '#E2B45C' : '#B4CBFF',
+        halo: singular ? 'rgba(226,180,92,.28)' : 'rgba(127,166,255,.28)',
+        label:'C', dx:9, dy:-8,
+        labelColor: singular ? 'rgba(226,180,92,.9)' : 'rgba(255,255,255,.6)'
+      }],
+      legend:[{t:'c₂ = −c₁', color:'rgba(255,255,255,.30)', dash:[5,4]},{t:'c₂ = −2c₁', color:'rgba(226,180,92,.6)', dash:[5,4]}],
+      xLabel:'c₁'
+    });
+    $('c42m').textContent =
+      'A = [ 0  1 ; ' + '\u22122  \u22123 ]   C = [ ' + c1.toFixed(2) + '  ' + c2.toFixed(2) + ' ]\n\n' +
+      'Qo = [ ' + f2(c1) + '  ' + f2(c2) + ' ]\n' +
+      '     [ ' + f2(c2) + '  ' + f2(-2*c1-3*c2) + ' ]';
+    $('c42det').textContent = det.toFixed(4);
+    $('c42rank').textContent = String(rank);
+    $('c42mode').textContent = rank===2 ? '2 / 2' : (rank===1 ? '1 / 2' : '0 / 2');
+    let ang = 0;
+    if(nc>1e-6){
+      const dirs=[[1,-1],[1,-2]].map(v=>{
+        const nv=Math.hypot(v[0],v[1]);
+        return Math.abs((c1*v[0]+c2*v[1])/(nc*nv));
+      });
+      ang = Math.acos(Math.min(1, Math.max(...dirs))) * 180/Math.PI;
+    }
+    $('p42m1').textContent = det.toFixed(3);
+    $('p42m2').textContent = String(rank);
+    $('p42m3').innerHTML = rank===2 ? '完全能观' : (rank===1 ? '不能观' : '零输出');
+    $('p42m4').innerHTML = nc<1e-6 ? '—' : ang.toFixed(1) + '<i>°</i>';
+    const v = $('c42v');
+    if(rank===2){
+      v.className='verdict ok';
+      v.textContent='rank Qo = 2，C 与两条特征向量都不平行（夹角 ' + ang.toFixed(1) + '°）——两个模态在输出里都留痕，系统完全能观。';
+    } else if(rank===1){
+      v.className='verdict bad';
+      v.textContent='det Qo = 0，C 落在某条特征向量上：那个模态在输出端隐身，观测器永远估不出它。';
+    } else {
+      v.className='verdict bad';
+      v.textContent='C = 0：输出恒为零，什么状态都看不见。';
+    }
+  }
+
+  /* ---- 例 4.3 能控性 Gramian ---- */
+  function gramian(b1, b2, T){
+    let M = [b1, b2];
+    let w11 = 0, w12 = 0, w22 = 0;
+    const N = 320, dt = T/N;
+    const f = v => [v[1], -2*v[0]-3*v[1]];
+    for(let i=0;i<N;i++){
+      w11 += M[0]*M[0]*dt; w12 += M[0]*M[1]*dt; w22 += M[1]*M[1]*dt;
+      const k1=f(M), k2=f([M[0]+dt/2*k1[0], M[1]+dt/2*k1[1]]),
+            k3=f([M[0]+dt/2*k2[0], M[1]+dt/2*k2[1]]), k4=f([M[0]+dt*k3[0], M[1]+dt*k3[1]]);
+      M = [M[0]+dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]), M[1]+dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1])];
+    }
+    return [w11, w12, w22];
+  }
+  function wEigs(W){
+    const tr = W[0]+W[2], det = W[0]*W[2]-W[1]*W[1];
+    const d = Math.sqrt(Math.max(tr*tr/4-det, 0));
+    return [tr/2+d, tr/2-d];
+  }
+  function render43(){
+    const b1 = +$('p43b1').value, b2 = +$('p43b2').value;
+    $('p43b1V').textContent = b1.toFixed(2);
+    $('p43b2V').textContent = b2.toFixed(2);
+    const W = gramian(b1, b2, 1);
+    const [lmax, lmin] = wEigs(W);
+    const det = W[0]*W[2]-W[1]*W[1];
+
+    // 扫描曲线
+    const curve = [];
+    let ymax = 1e-6;
+    for(let x=-1; x<=1.0001; x+=0.02){
+      const Wx = gramian(x, b2, 1);
+      const e = wEigs(Wx);
+      const lm = Math.max(e[1], 0);
+      ymax = Math.max(ymax, lm);
+      curve.push([+x.toFixed(3), lm]);
+    }
+    chart($('c43a'), {
+      x0:-1, x1:1, y0:0, y1:ymax*1.16,
+      xTicks:[-1,-0.5,0,0.5,1], yTicks:[0, +(ymax/2).toFixed(3), +ymax.toFixed(3)],
+      xFmt:v=>v.toFixed(1), yFmt:v=>v.toFixed(2),
+      series:[{pts:curve, color:'#9CC0FF', lw:2}],
+      marks:[{x:-1, y:0, r:3.4, color:'rgba(255,255,255,.55)'},{x:-0.5, y:0, r:3.4, color:'rgba(255,255,255,.55)'},{x:b1, y:Math.max(lmin,0), r:5, halo:'rgba(226,180,92,.3)', color:'#E2B45C', label:'当前 B', labelColor:'rgba(226,180,92,.85)', dx:11, dy:-14}],
+      xLabel:'b₁'
+    });
+    $('c43m').textContent =
+      'Wc = [ ' + f3(W[0]) + '  ' + f3(W[1]) + ' ]\n' +
+      '     [ ' + f3(W[1]) + '  ' + f3(W[2]) + ' ]';
+    $('c43ev').textContent = lmin.toFixed(4) + ' / ' + lmax.toFixed(3);
+    $('c43cond').textContent = (lmin>1e-9 ? (lmax/lmin).toFixed(1) : '∞');
+    const E = Math.abs(det)>1e-12 ? W[2]/det : Infinity;
+    $('c43e').textContent = (isFinite(E) && E < 1e6) ? E.toFixed(2) : '∞';
+    $('p43m1').textContent = lmin.toFixed(4);
+    $('p43m2').textContent = lmax.toFixed(3);
+    $('p43m3').innerHTML = (isFinite(E) && E<1e5) ? E.toFixed(1) : '∞';
+    $('p43m4').innerHTML = lmin>1e-3 ? '能控' : (lmin>1e-6 ? '接近奇异' : '不能控');
+    const v = $('c43v');
+    if(lmin < 1e-6){
+      v.className='verdict bad';
+      v.textContent='λmin ≈ 0：Wc 奇异，这个 B 推不动全部状态，能量需求发散——正好落在 b₂ = −b₁ 或 b₂ = −2b₁ 上。';
+    } else if(lmin < 5e-3){
+      v.className='verdict';
+      v.textContent='λmin = ' + lmin.toFixed(4) + '：理论能控，但 Wc 病态，条件数 ' + (lmax/lmin).toFixed(0) + '，同样的位移要多花 ' + (lmax/lmin).toFixed(0) + ' 倍量级的控制能量。';
+    } else {
+      v.className='verdict ok';
+      v.textContent='λmin = ' + lmin.toFixed(4) + '，Wc 条件良好——不仅能控，而且好控。';
+    }
+  }
+
+  /* ---- 例 5.2 三阶 Routh 与根 ---- */
+  function cubicRoots(a2, a1, a0){
+    const cmul=(a,b)=>({re:a.re*b.re-a.im*b.im, im:a.re*b.im+a.im*b.re});
+    const csub=(a,b)=>({re:a.re-b.re, im:a.im-b.im});
+    const cdiv=(a,b)=>{ const d=b.re*b.re+b.im*b.im; return {re:(a.re*b.re+a.im*b.im)/d, im:(a.im*b.re-a.re*b.im)/d}; };
+    const P=(s)=>{ const s2=cmul(s,s), s3=cmul(s2,s);
+      return {re:s3.re+a2*s2.re+a1*s.re+a0, im:s3.im+a2*s2.im+a1*s.im}; };
+    let z=[{re:0.4,im:1.1},{re:-0.7,im:-0.6},{re:0.2,im:0.3}];
+    for(let it=0;it<80;it++){
+      for(let i=0;i<3;i++){
+        let den={re:1,im:0};
+        for(let j=0;j<3;j++) if(j!==i) den=cmul(den,csub(z[i],z[j]));
+        z[i]=csub(z[i], cdiv(P(z[i]), den));
+      }
+    }
+    return z;
+  }
+  function render52(){
+    const a0 = +$('p52a0').value, a1 = +$('p52a1').value, a2 = +$('p52a2').value;
+    $('p52a0V').textContent = a0.toFixed(1);
+    $('p52a1V').textContent = a1.toFixed(1);
+    $('p52a2V').textContent = a2.toFixed(1);
+    const rts = cubicRoots(a2, a1, a0);
+    const c1r = (a1*a2 - a0)/a2;
+    const marks = rts.map(r=>({x:r.re, y:r.im, halo:'rgba(127,166,255,.26)', r:4.2}));
+    chart($('c52a'), {
+      x0:-4.4, x1:0.9, y0:-3.6, y1:3.6,
+      xTicks:[-4,-3,-2,-1,0], yTicks:[-3,-2,-1,0,1,2,3],
+      xFmt:v=>v.toFixed(0), yFmt:v=>v.toFixed(0),
+      series:[], marks,
+      legend:[{t:'特征根', color:'#B4CBFF'}],
+      xLabel:'Re'
+    });
+    const col = [1, a2, c1r, a0];
+    const signs = col.map(v=>v>1e-9?1:-1);
+    let changes = 0;
+    for(let i=1;i<signs.length;i++) if(signs[i]!==signs[i-1]) changes++;
+    const rhp = rts.filter(r=>r.re > 1e-6).length;
+    const maxRe = Math.max(...rts.map(r=>r.re));
+    $('c52m').textContent =
+      '        b₁       b₂\n' +
+      's^3 |' + f2(1) + '   ' + f2(a1) + '\n' +
+      's^2 |' + f2(a2) + '   ' + f2(a0) + '\n' +
+      's^1 |' + f2(c1r) + '   ' + f2(0) + '\n' +
+      's^0 |' + f2(a0) + '\n\n' +
+      'b1 = (a1·a2 − a0)/a2';
+    $('c52crit').textContent = (a1*a2-a0).toFixed(3);
+    $('c52re').textContent = maxRe.toFixed(3);
+    $('c52coef').textContent = a2.toFixed(1) + ' / ' + a0.toFixed(1);
+    const stable = a2>0 && a0>0 && (a1*a2-a0)>0;
+    $('p52m1').textContent = (a1*a2-a0).toFixed(2);
+    $('p52m2').textContent = col.map(v=>v>1e-9?'+':'−').join(' ');
+    $('p52m3').textContent = String(rhp);
+    $('p52m4').innerHTML = stable ? '稳定' : (rhp>0 ? '不稳定' : '临界');
+    const v = $('c52v');
+    if(stable){
+      v.className='verdict ok';
+      v.textContent='首列全为正（1, ' + a2.toFixed(2) + ', ' + c1r.toFixed(2) + ', ' + a0.toFixed(2) + '），三个根都在左半平面，系统渐近稳定。';
+    } else {
+      v.className='verdict bad';
+      v.textContent='首列变号 ' + changes + ' 次 ⇒ 右半平面有 ' + rhp + ' 个根，系统不稳定。注意 a₁a₂ − a₀ = ' + (a1*a2-a0).toFixed(2) + ' 是那个最容易踩的负号。';
+    }
+  }
+
+  /* ---- CH.6 状态反馈极点配置 ---- */
+  function render6(){
+    const k1 = +$('p6k1').value, k2 = +$('p6k2').value;
+    $('p6k1V').textContent = k1.toFixed(1);
+    $('p6k2V').textContent = k2.toFixed(1);
+
+    const b = 2+k2, c = k1, disc = b*b-4*c;
+    let complex = false, p1, p2;
+    if(disc < -1e-9){
+      complex = true;
+      p1 = {re:-b/2, im:Math.sqrt(-disc)/2};
+      p2 = {re:-b/2, im:-Math.sqrt(-disc)/2};
+    } else {
+      const r = Math.sqrt(Math.max(disc,0));
+      p1 = {re:(-b+r)/2, im:0};
+      p2 = {re:(-b-r)/2, im:0};
+    }
+    const marks = [
+      {x:0, y:0, kind:'cross', color:'rgba(255,255,255,.42)', r:5},
+      {x:-2, y:0, kind:'cross', color:'rgba(255,255,255,.42)', r:5}
+    ];
+    const series = [{pts:[[0,0],[p1.re, p1.im]], color:'rgba(122,163,255,.4)', lw:1, dash:[3,4]}];
+    if(complex) series.push({pts:[[0,0],[p2.re, p2.im]], color:'rgba(122,163,255,.4)', lw:1, dash:[3,4]});
+    marks.push({x:p1.re, y:p1.im, halo:'rgba(127,166,255,.26)'});
+    marks.push({x:p2.re, y:p2.im, halo:'rgba(127,166,255,.26)'});
+    chart($('c6a'), {
+      x0:-5.4, x1:1.4, y0:-4.6, y1:4.6,
+      xTicks:[-5,-4,-3,-2,-1,0,1], yTicks:[-4,-2,0,2,4],
+      xFmt:v=>v.toFixed(0), yFmt:v=>v.toFixed(0),
+      series, marks,
+      legend:[{t:'开环 ×', color:'rgba(255,255,255,.42)'},{t:'闭环 ●', color:'#B4CBFF'}],
+      xLabel:'Re'
+    });
+
+    let x1=0, x2=0, ymax=-9, ts=0;
+    const T=12, dt=0.005, pts=[];
+    const f=(a,bb)=>[bb, -k1*a - (2+k2)*bb + k1];
+    for(let t=0;t<=T;t+=dt){
+      pts.push([x1,x2]);
+      if(x1>ymax) ymax=x1;
+      if(Math.abs(x1-1)>0.02) ts=t;
+      const q1=f(x1,x2);
+      const q2=f(x1+dt/2*q1[0], x2+dt/2*q1[1]);
+      const q3=f(x1+dt/2*q2[0], x2+dt/2*q2[1]);
+      const q4=f(x1+dt*q3[0], x2+dt*q3[1]);
+      x1 += dt/6*(q1[0]+2*q2[0]+2*q3[0]+q4[0]);
+      x2 += dt/6*(q1[1]+2*q2[1]+2*q3[1]+q4[1]);
+    }
+    let lo1=0, hi1=1, lo2=0, hi2=0;
+    pts.forEach(pt=>{ lo1=Math.min(lo1,pt[0]); hi1=Math.max(hi1,pt[0]); lo2=Math.min(lo2,pt[1]); hi2=Math.max(hi2,pt[1]); });
+    chart($('c6b'), {
+      x0:lo1-(hi1-lo1)*0.12-0.06, x1:hi1+(hi1-lo1)*0.12+0.06,
+      y0:lo2-(hi2-lo2)*0.18-0.06, y1:hi2+(hi2-lo2)*0.18+0.06,
+      xTicks:[0,0.5,1], yTicks:[0],
+      xFmt:v=>v.toFixed(1), yFmt:v=>v.toFixed(0),
+      series:[{pts, color:'#9CC0FF', lw:1.6}],
+      marks:[
+        {x:0,y:0,r:3,color:'rgba(255,255,255,.55)'},
+        {x:1,y:0,kind:'cross',color:'rgba(226,180,92,.9)',r:5,label:'(1,0)',labelColor:'rgba(226,180,92,.85)',dy:-8}
+      ],
+      xLabel:'x₁'
+    });
+
+    const os = Math.max(0, (ymax-1)*100);
+    $('p6m1').innerHTML = os.toFixed(1) + '<i>%</i>';
+    $('p6m2').innerHTML = (ts>=T-0.02 ? '&gt;'+T : ts.toFixed(2)) + '<i>s</i>';
+    $('p6m3').textContent = ((2+k2)/(2*Math.sqrt(k1))).toFixed(2);
+    $('p6m4').textContent = p1.re.toFixed(2);
+  }
+
+
+  /* ---- 例 6.2 全维状态观测器 ---- */
+  function render62(){
+    const l1 = +$('p62l1').value, l2 = +$('p62l2').value;
+    $('p62l1V').textContent = l1.toFixed(1);
+    $('p62l2V').textContent = l2.toFixed(1);
+    const b = l1+2, c = 2*l1+l2, disc = b*b-4*c;
+    let p1, p2, complex = false;
+    if(disc < -1e-9){
+      complex = true;
+      p1 = {re:-b/2, im:Math.sqrt(-disc)/2};
+      p2 = {re:-b/2, im:-Math.sqrt(-disc)/2};
+    } else {
+      const rr = Math.sqrt(Math.max(disc,0));
+      p1 = {re:(-b+rr)/2, im:0};
+      p2 = {re:(-b-rr)/2, im:0};
+    }
+    const marks = [
+      {x:p1.re, y:p1.im, halo:'rgba(127,166,255,.26)'},
+      {x:p2.re, y:p2.im, halo:'rgba(127,166,255,.26)'}
+    ];
+    chart($('c62a'), {
+      x0:-9, x1:1.2, y0:-4.6, y1:4.6,
+      xTicks:[-9,-7,-5,-3,-1,1], yTicks:[-4,-2,0,2,4],
+      xFmt:v=>v.toFixed(0), yFmt:v=>v.toFixed(0),
+      series:[], marks,
+      legend:[{t:'A − LC 的极点', color:'#B4CBFF'}],
+      xLabel:'Re'
+    });
+
+    let e1 = 1, e2 = -1;
+    const T = 4, dt = 0.004, s1 = [], s2 = [];
+    let tlast = 0;
+    const f = (a,bb)=>[-l1*a + bb, -l2*a - 2*bb];
+    for(let t=0;t<=T;t+=dt){
+      s1.push([t, e1]); s2.push([t, e2]);
+      if(Math.hypot(e1, e2) > 0.02*Math.SQRT2) tlast = t;
+      const q1 = f(e1,e2);
+      const q2 = f(e1+dt/2*q1[0], e2+dt/2*q1[1]);
+      const q3 = f(e1+dt/2*q2[0], e2+dt/2*q2[1]);
+      const q4 = f(e1+dt*q3[0], e2+dt*q3[1]);
+      e1 += dt/6*(q1[0]+2*q2[0]+2*q3[0]+q4[0]);
+      e2 += dt/6*(q1[1]+2*q2[1]+2*q3[1]+q4[1]);
+    }
+    chart($('c62b'), {
+      x0:0, x1:T, y0:-1.2, y1:1.2,
+      xTicks:[1,2,3], yTicks:[-1,0,1],
+      xFmt:v=>v.toFixed(0), yFmt:v=>v.toFixed(1),
+      series:[
+        {pts:[[0,0],[T,0]], color:'rgba(255,255,255,.16)', lw:1},
+        {pts:s1, color:'#9CC0FF', lw:1.9},
+        {pts:s2, color:'#6FE0FF', lw:1.5, dash:[6,4]}
+      ],
+      legend:[{t:'e₁ = x₁ − x̂₁', color:'#9CC0FF'},{t:'e₂ = x₂ − x̂₂', color:'#6FE0FF', dash:[6,4]}],
+      xLabel:'t / s'
+    });
+
+    $('p62m1').textContent = complex ? (p1.re.toFixed(2) + ' ± j' + p1.im.toFixed(2)) : (p1.re.toFixed(2) + ' / ' + p2.re.toFixed(2));
+    $('p62m2').textContent = c>1e-9 ? (b/(2*Math.sqrt(c))).toFixed(2) : '—';
+    $('p62m3').innerHTML = (tlast >= T-2*dt ? '&gt;'+T : tlast.toFixed(2)) + '<i>s</i>';
+    $('p62m4').innerHTML = (Math.abs(p1.re) > 1e-9 ? (Math.abs(p1.re)/2).toFixed(1) : '—') + '<i>×</i>';
+  }
+
+  /* ---- 例 6.3 带观测器的输出反馈（分离原理） ---- */
+  function render63(){
+    const l1 = +$('p63l1').value, l2 = +$('p63l2').value;
+    $('p63l1V').textContent = l1.toFixed(1);
+    $('p63l2V').textContent = l2.toFixed(1);
+    const k1 = 4, k2 = 2, rIn = 1;
+
+    // 观测器极点
+    const bo = l1+2, co = 2*l1+l2, dis = bo*bo-4*co;
+    let o1, o2;
+    if(dis < -1e-9){
+      o1 = {re:-bo/2, im:Math.sqrt(-dis)/2};
+      o2 = {re:-bo/2, im:-Math.sqrt(-dis)/2};
+    } else {
+      const rr = Math.sqrt(Math.max(dis,0));
+      o1 = {re:(-bo+rr)/2, im:0};
+      o2 = {re:(-bo-rr)/2, im:0};
+    }
+    const marks = [
+      {x:-2, y:0, halo:'rgba(127,166,255,.30)', color:'#B4CBFF'},
+      {x:-2, y:0, halo:'rgba(127,166,255,.30)', color:'#B4CBFF'},
+      {x:o1.re, y:o1.im, halo:'rgba(226,180,92,.28)', color:'#E2B45C'},
+      {x:o2.re, y:o2.im, halo:'rgba(226,180,92,.28)', color:'#E2B45C'}
+    ];
+    chart($('c63a'), {
+      x0:-9, x1:1.2, y0:-4.6, y1:4.6,
+      xTicks:[-9,-7,-5,-3,-1,1], yTicks:[-4,-2,0,2,4],
+      xFmt:v=>v.toFixed(0), yFmt:v=>v.toFixed(0),
+      series:[], marks,
+      legend:[{t:'控制器极点', color:'#B4CBFF'},{t:'观测器极点', color:'#E2B45C'}],
+      xLabel:'Re'
+    });
+
+    // 四阶仿真：x1,x2,x̂1,x̂2
+    let X = [0,0,0.3,-0.5];
+    const T = 6, dt = 0.004, ys = [];
+    let ymax = -9, tlast = 0, y1 = 0;
+    const rhs = (v)=>{
+      const u = -(k1*v[2] + k2*v[3]) + k1*rIn;
+      const e = v[0] - v[2];
+      return [v[1], -2*v[1] + u, v[3] + l1*e, -2*v[3] + u + l2*e];
+    };
+    for(let t=0;t<=T;t+=dt){
+      ys.push([t, X[0]]);
+      y1 = X[0];
+      if(y1 > ymax) ymax = y1;
+      if(Math.abs(y1 - 1) > 0.02) tlast = t;
+      const q1 = rhs(X);
+      const q2 = rhs(X.map((v,i)=>v+dt/2*q1[i]));
+      const q3 = rhs(X.map((v,i)=>v+dt/2*q2[i]));
+      const q4 = rhs(X.map((v,i)=>v+dt*q3[i]));
+      X = X.map((v,i)=>v + dt/6*(q1[i]+2*q2[i]+2*q3[i]+q4[i]));
+    }
+    chart($('c63b'), {
+      x0:0, x1:T, y0:-0.2, y1:1.45,
+      xTicks:[2,4], yTicks:[0,1],
+      xFmt:v=>v.toFixed(0), yFmt:v=>v.toFixed(1),
+      series:[
+        {pts:[[0,1],[T,1]], color:'rgba(255,255,255,.18)', lw:1, dash:[3,4]},
+        {pts:ys, color:'#9CC0FF', lw:1.9}
+      ],
+      xLabel:'t / s'
+    });
+
+    $('p63m1').textContent = '-2.00 (重根)';
+    $('p63m2').textContent = dis < 0 ? (o1.re.toFixed(2) + ' ± j' + o1.im.toFixed(2)) : (o1.re.toFixed(2) + ' / ' + o2.re.toFixed(2));
+    $('p63m3').innerHTML = Math.max(0, (ymax-1)*100).toFixed(1) + '<i>%</i>';
+    $('p63m4').innerHTML = (tlast >= T-2*dt ? '&gt;'+T : tlast.toFixed(2)) + '<i>s</i>';
+  }
+
+  /* ---- 切换与绑定 ---- */
+  const PANEL = {
+    d1: [render1],
+    d2: [render2, render22, render23],
+    d3: [render3, render32],
+    d4: [render4, render42, render43],
+    d5: [render5, render52],
+    d6: [render6, render62, render63]
+  };
+  let cur = 'd1';
+
+  function paint(id){
+    const arr = PANEL[id];
+    if(!arr) return;
+    for(let i=0;i<arr.length;i++){
+      try { arr[i](); } catch(err) { (window.__err = window.__err || []).push((arr[i].name||'?') + ': ' + err.message); }
+    }
+  }
+
+  function show(id){
+    if(!PANEL[id]) return;
+    Object.keys(PANEL).forEach(k=>{
+      const el = $(k);
+      if(el) el.classList.toggle('on', k===id);
+    });
+    document.querySelectorAll('.dtab').forEach(t=>{
+      const on = t.dataset.panel === id;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    cur = id;
+    paint(id);
+  }
+
+  document.querySelectorAll('.dtab').forEach(t=>{
+    t.addEventListener('click', ()=>show(t.dataset.panel));
+  });
+
+  [['p1k',render1],['p1a',render1],
+   ['p2w',render2],['p2z',render2],
+   ['p22m',render22],['p22k',render22],['p22c',render22],
+   ['p23a1',render23],['p23a2',render23],
+   ['p3l1',render3],['p3l2',render3],
+   ['p32x0',render32],['p32r',render32],
+   ['p4b1',render4],['p4b2',render4],
+   ['p42c1',render42],['p42c2',render42],
+   ['p43b1',render43],['p43b2',render43],
+   ['p5a21',render5],['p5a22',render5],
+   ['p52a0',render52],['p52a1',render52],['p52a2',render52],
+   ['p6k1',render6],['p6k2',render6],
+   ['p62l1',render62],['p62l2',render62],
+   ['p63l1',render63],['p63l2',render63]].forEach(([id,fn])=>{
+    const el = $(id);
+    if(el) el.addEventListener('input', fn);
+  });
+
+  let rt = null;
+  window.addEventListener('resize', ()=>{
+    clearTimeout(rt);
+    rt = setTimeout(()=>paint(cur), 120);
+  });
+
+  paint(cur);
+
+})();
+</script>
+</body>
+</html>
